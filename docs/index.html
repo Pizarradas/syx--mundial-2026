@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" data-syx-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup 2026 — Story Explorer</title>
+  <meta name="description" content="An interactive editorial explorer of the FIFA World Cup 2026, built with SYX Design System." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ── Resource hints ─────────────────────────────────────────────────
+       preload:       recursos críticos del fold inicial (video hero)
+       modulepreload: entry point JS — parseo anticipado del módulo
+       prefetch:      páginas probables del siguiente clic (bajo prio)
+       dns-prefetch:  dominios externos usados en runtime
+  ──────────────────────────────────────────────────────────────────── -->
+
+  <!-- Video hero: above-the-fold, alta prioridad -->
+  <link rel="preload" as="fetch" href="/videos/hero.mp4" crossorigin />
+
+  <!-- Entry point JS: el navegador puede parsearlo en paralelo al HTML -->
+  <link rel="modulepreload" href="/assets/home-DygdsvcJ.js" />
+
+  <!-- Páginas probables del siguiente clic -->
+  <link rel="prefetch" href="/assets/tournament-BeWhLaPu.html" as="document" />
+  <link rel="prefetch" href="/assets/venues-BqbB1b5b.html" as="document" />
+  <link rel="prefetch" href="/assets/calendar-DedTcSWq.html" as="document" />
+
+  <!-- DNS prefetch para dominios externos usados en JS -->
+  <link rel="dns-prefetch" href="https://api.football-data.org" />
+  <link rel="dns-prefetch" href="https://www.thesportsdb.com" />
+  <script type="module" crossorigin src="/assets/home-C8VTZGK9.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-V8_NDJKo.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-D7HrI6pR.js">
+  <link rel="modulepreload" crossorigin href="/assets/theme-switcher-DZAwelVK.js">
+  <link rel="modulepreload" crossorigin href="/assets/nav-50tBC9Cy.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-gsap-_Qf3pySx.js">
+  <link rel="modulepreload" crossorigin href="/assets/reveal-DJ9gMFCV.js">
+  <link rel="modulepreload" crossorigin href="/assets/football-data-Dgy_lIwb.js">
+  <link rel="modulepreload" crossorigin href="/assets/timeline-anim-0pO8TZlN.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-CuyxBE9l.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+  <!-- Chapter indicator — indicador de sección activa (aparece al hacer scroll) -->
+  <div class="chapter-indicator" aria-hidden="true" role="presentation">
+    <span class="chapter-indicator__dot" data-theme="editorial"></span>
+    <span class="chapter-indicator__label">Story Explorer</span>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- ================================================
+         NAVIGATION
+    ================================================ -->
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="site-nav__inner">
+        <a href="index.html" class="site-nav__logo" aria-label="World Cup 2026 Story Explorer — Home">
+          <span class="site-nav__logo-mark" aria-hidden="true">
+            <span class="logo-icon" role="img" aria-label="World Cup trophy"></span>
+          </span>
+          <span class="site-nav__logo-text">
+            <span class="site-nav__logo-title">WC 2026</span>
+            <span class="site-nav__logo-sub">Story Explorer</span>
+          </span>
+        </a>
+        <ul class="site-nav__links" role="list">
+          <li class="site-nav__link"><a href="index.html" class="is-active">Home</a></li>
+          <li class="site-nav__link"><a href="tournament.html">Tournament</a></li>
+          <li class="site-nav__link"><a href="team.html">Teams</a></li>
+          <li class="site-nav__link"><a href="compare.html">Compare</a></li>
+          <li class="site-nav__link"><a href="calendar.html">Calendar</a></li>
+          <li class="site-nav__link"><a href="venues.html">Venues</a></li>
+        </ul>
+        <button class="site-nav__hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="site-nav__mobile" id="mobile-menu" role="dialog" aria-label="Navigation menu">
+        <a href="index.html">Home</a>
+        <a href="tournament.html">Tournament</a>
+        <a href="team.html">Teams</a>
+        <a href="compare.html">Compare</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="match.html">Match Story</a>
+        <a href="venues.html">Venues</a>
+      </div>
+    </nav>
+
+    <!-- ================================================
+         HERO — full bleed, vídeo de fondo cinematográfico
+         Rediseño: tipografía arquitectónica, layout de revista
+    ================================================ -->
+    <header class="editorial-hero" id="main-content">
+
+      <!-- VÍDEO PRINCIPAL — coloca hero.mp4 en public/videos/
+           Descarga gratuita: mixkit.co → busca"soccer game" o"football match"
+           El poster (Unsplash) actúa como fallback mientras el vídeo no existe. -->
+      <video
+        class="editorial-hero__bg-video"
+        data-video-bg
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="/photos/photo-04.jpg"
+        aria-hidden="true"
+      >
+        <source src="/videos/hero.mp4" type="video/mp4">
+        <img src="/photos/photo-04.jpg" alt="" role="presentation" />
+      </video>
+
+      <!-- Overlay multicapa: gradiente lateral + vignette inferior -->
+      <div class="editorial-hero__overlay" aria-hidden="true"></div>
+
+      <!-- Contenido editorial -->
+      <div class="editorial-hero__content">
+
+        <!-- Overline con año -->
+        <div class="editorial-hero__eyebrow" data-reveal data-delay="0">
+          <span class="editorial-hero__overline">FIFA World Cup 2026™</span>
+          <span class="editorial-hero__badge">USA · Canada · Mexico</span>
+        </div>
+
+        <!-- Heading arquitectónico — palabra a palabra enorme -->
+        <h1 class="editorial-hero__heading" aria-label="The World's Greatest Stage">
+          <span class="editorial-hero__line" data-hero-line data-line="0">The</span>
+          <span class="editorial-hero__line editorial-hero__line--stroke" data-hero-line data-line="1">World's</span>
+          <span class="editorial-hero__line editorial-hero__line--accent" data-hero-line data-line="2">Greatest</span>
+          <span class="editorial-hero__line editorial-hero__line--impact" data-hero-line data-line="3">Stage.</span>
+        </h1>
+
+        <!-- Meta row: datos clave en una línea -->
+        <div class="editorial-hero__meta" data-reveal data-delay="0.6">
+          <span>48 Nations</span>
+          <span class="editorial-hero__meta-dot" aria-hidden="true"></span>
+          <span>104 Matches</span>
+          <span class="editorial-hero__meta-dot" aria-hidden="true"></span>
+          <span>16 Venues</span>
+          <span class="editorial-hero__meta-dot" aria-hidden="true"></span>
+          <span>June–July 2026</span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="editorial-hero__actions" data-reveal data-delay="0.85">
+          <a href="tournament.html" class="btn btn--primary btn--filled">Explore Tournament</a>
+          <a href="calendar.html"   class="btn btn--secondary btn--ghost-light">View Schedule</a>
+        </div>
+      </div>
+
+      <!-- Stats band -->
+      <div class="editorial-hero__stats-band" aria-label="Tournament statistics">
+        <div class="editorial-hero__band-stat">
+          <span class="editorial-hero__band-value" data-count-up data-target="48">48</span>
+          <span class="editorial-hero__band-label">Teams</span>
+        </div>
+        <div class="editorial-hero__band-stat">
+          <span class="editorial-hero__band-value" data-count-up data-target="104">104</span>
+          <span class="editorial-hero__band-label">Matches</span>
+        </div>
+        <div class="editorial-hero__band-stat">
+          <span class="editorial-hero__band-value" data-count-up data-target="16">16</span>
+          <span class="editorial-hero__band-label">Venues</span>
+        </div>
+        <div class="editorial-hero__band-stat">
+          <span class="editorial-hero__band-value" data-count-up data-target="3">3</span>
+          <span class="editorial-hero__band-label">Host Nations</span>
+        </div>
+        <div class="editorial-hero__band-stat">
+          <span class="editorial-hero__band-value">39</span>
+          <span class="editorial-hero__band-label">Days</span>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="editorial-hero__scroll-hint" aria-hidden="true">
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+          <rect x="0.5" y="0.5" width="15" height="23" rx="7.5" stroke="currentColor" stroke-opacity="0.5"/>
+          <circle cx="8" cy="8" r="2" fill="currentColor" opacity="0.6"/>
+        </svg>
+        <span>Scroll</span>
+      </div>
+    </header>
+
+    <!-- ================================================
+         MAIN CONTENT
+    ================================================ -->
+    <main class="page-main page-main--hero-page" id="content">
+
+      <!-- ============================================
+           PHOTO PANEL 01 —"One Trophy"
+           Estadio aéreo, texto dramático superpuesto
+      ============================================ -->
+      <section class="photo-panel" data-parallax aria-label="One Trophy - The Whole World Watching">
+        <!-- Imagen fallback — visible mientras el vídeo carga -->
+        <!-- IMAGEN — patrón: Hero=vídeo → este panel=imagen -->
+        <img
+          class="photo-panel__bg"
+          data-parallax-bg
+          src="/photos/photo-02.jpg"
+          alt="Football stadium packed with fans"
+          loading="lazy"
+        />
+        <div class="photo-panel__overlay"></div>
+        <div class="photo-panel__content">
+          <span class="photo-panel__eyebrow" data-reveal>The Stakes</span>
+          <h2 class="photo-panel__headline" data-text-reveal>
+            One Trophy.<br>The Whole World<br>Watching.
+          </h2>
+          <p class="photo-panel__lead" data-reveal>
+            For the first time, 48 nations compete for football's ultimate prize
+            across three countries and sixteen iconic stadiums.
+          </p>
+          <div class="photo-panel__actions" data-reveal>
+            <a href="tournament.html" class="btn btn--primary btn--filled">Explore the Tournament</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           TOURNAMENT PHASES — scroll-pinned
+           Motor idéntico a pinned-story:
+           cada scroll-step revela una fase del torneo
+      ============================================ -->
+      <section class="tournament-phases"
+               aria-label="Tournament stages"
+               data-accent-trigger="event" data-theme-label="The Road to Glory">
+
+        <!-- Vídeo de fondo: lazy — se carga solo al entrar en viewport -->
+        <video class="tournament-phases__video-bg"
+               data-video-bg data-video-lazy
+               autoplay muted loop playsinline
+               poster="/photos/photo-04.jpg"
+               aria-hidden="true">
+          <source data-src="/videos/phases-bg.mp4" type="video/mp4">
+        </video>
+
+        <!-- Progress bar lateral izquierdo -->
+        <div class="tournament-phases__progress-bar" aria-hidden="true"></div>
+
+        <!-- Dots de navegación (derecha) -->
+        <div class="tournament-phases__dots" aria-hidden="true">
+          <span class="tp-dot is-active"></span>
+          <span class="tp-dot"></span>
+          <span class="tp-dot"></span>
+          <span class="tp-dot"></span>
+          <span class="tp-dot"></span>
+          <span class="tp-dot"></span>
+        </div>
+
+        <div class="tournament-phases__inner">
+          <div class="tournament-phases__col">
+
+            <!-- STEP 0 — Group Stage -->
+            <div class="tp-step tp-step--active" data-phase="0">
+              <div class="tp-step__eyebrow">
+                <span class="tp-step__num" aria-hidden="true">01</span>
+                <span class="tp-step__sep" aria-hidden="true"></span>
+                <span class="tp-step__tag">Next Up</span>
+              </div>
+              <h2 class="tp-step__name">Group Stage</h2>
+              <time class="tp-step__dates">Jun 11 – Jul 2, 2026</time>
+              <p class="tp-step__desc">12 groups of 4 teams play a full round-robin. The top 2 from each group plus the 8 best third-placed teams advance — 32 qualify from 48.</p>
+              <div class="tp-step__stats">
+                <div class="tp-step__stat"><span class="tp-step__stat-val">48</span><span class="tp-step__stat-key">Teams</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">72</span><span class="tp-step__stat-key">Matches</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">12</span><span class="tp-step__stat-key">Groups</span></div>
+              </div>
+              <a href="calendar.html" class="tp-step__cta btn btn--secondary btn--sm">View Schedule →</a>
+            </div>
+
+            <!-- STEP 1 — Round of 32 -->
+            <div class="tp-step" data-phase="1">
+              <div class="tp-step__eyebrow">
+                <span class="tp-step__num" aria-hidden="true">02</span>
+                <span class="tp-step__sep" aria-hidden="true"></span>
+                <span class="tp-step__tag">First Knockout</span>
+              </div>
+              <h2 class="tp-step__name">Round of 32</h2>
+              <time class="tp-step__dates">Jul 4 – 7, 2026</time>
+              <p class="tp-step__desc">The first knockout round. 16 matches across three host nations — one loss and your World Cup is over. The bracket begins.</p>
+              <div class="tp-step__stats">
+                <div class="tp-step__stat"><span class="tp-step__stat-val">32</span><span class="tp-step__stat-key">Teams</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">16</span><span class="tp-step__stat-key">Matches</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">4</span><span class="tp-step__stat-key">Days</span></div>
+              </div>
+              <a href="calendar.html" class="tp-step__cta btn btn--secondary btn--sm">View Schedule →</a>
+            </div>
+
+            <!-- STEP 2 — Round of 16 -->
+            <div class="tp-step" data-phase="2">
+              <div class="tp-step__eyebrow">
+                <span class="tp-step__num" aria-hidden="true">03</span>
+                <span class="tp-step__sep" aria-hidden="true"></span>
+                <span class="tp-step__tag">Last 16</span>
+              </div>
+              <h2 class="tp-step__name">Round of 16</h2>
+              <time class="tp-step__dates">Jul 9 – 11, 2026</time>
+              <p class="tp-step__desc">8 high-stakes matches. Upsets, comebacks and heroes are made here. Only the best 16 remain — and only 8 will survive.</p>
+              <div class="tp-step__stats">
+                <div class="tp-step__stat"><span class="tp-step__stat-val">16</span><span class="tp-step__stat-key">Teams</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">8</span><span class="tp-step__stat-key">Matches</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">3</span><span class="tp-step__stat-key">Days</span></div>
+              </div>
+              <a href="calendar.html" class="tp-step__cta btn btn--secondary btn--sm">View Schedule →</a>
+            </div>
+
+            <!-- STEP 3 — Quarter-finals -->
+            <div class="tp-step" data-phase="3">
+              <div class="tp-step__eyebrow">
+                <span class="tp-step__num" aria-hidden="true">04</span>
+                <span class="tp-step__sep" aria-hidden="true"></span>
+                <span class="tp-step__tag">Quarter-finals</span>
+              </div>
+              <h2 class="tp-step__name">The Last Eight</h2>
+              <time class="tp-step__dates">Jul 13 – 14, 2026</time>
+              <p class="tp-step__desc">The last 8 nations standing. Every match is a potential classic. 4 tickets to the semi-finals — moments that will define careers.</p>
+              <div class="tp-step__stats">
+                <div class="tp-step__stat"><span class="tp-step__stat-val">8</span><span class="tp-step__stat-key">Teams</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">4</span><span class="tp-step__stat-key">Matches</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">2</span><span class="tp-step__stat-key">Days</span></div>
+              </div>
+              <a href="calendar.html" class="tp-step__cta btn btn--secondary btn--sm">View Schedule →</a>
+            </div>
+
+            <!-- STEP 4 — Semi-finals -->
+            <div class="tp-step" data-phase="4">
+              <div class="tp-step__eyebrow">
+                <span class="tp-step__num" aria-hidden="true">05</span>
+                <span class="tp-step__sep" aria-hidden="true"></span>
+                <span class="tp-step__tag">Semi-finals</span>
+              </div>
+              <h2 class="tp-step__name">The Last Four</h2>
+              <time class="tp-step__dates">Jul 17 – 18, 2026</time>
+              <p class="tp-step__desc">Two unforgettable nights. MetLife Stadium and AT&T Stadium host the world's four best nations. Two will fall. Two will dream of the trophy.</p>
+              <div class="tp-step__stats">
+                <div class="tp-step__stat"><span class="tp-step__stat-val">4</span><span class="tp-step__stat-key">Teams</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">2</span><span class="tp-step__stat-key">Matches</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">MetLife</span><span class="tp-step__stat-key">Venue</span></div>
+              </div>
+              <a href="venues.html" class="tp-step__cta btn btn--secondary btn--sm">View Venues →</a>
+            </div>
+
+            <!-- STEP 5 — The Final -->
+            <div class="tp-step tp-step--final" data-phase="5">
+              <div class="tp-step__eyebrow">
+                <span class="tp-step__num" aria-hidden="true">06</span>
+                <span class="tp-step__sep" aria-hidden="true"></span>
+                <span class="tp-step__tag tp-step__tag--gold">★ Grand Final</span>
+              </div>
+              <h2 class="tp-step__name">The Final</h2>
+              <time class="tp-step__dates">July 19, 2026</time>
+              <p class="tp-step__desc">MetLife Stadium, New Jersey. The greatest match in football. One nation. One trophy. The culmination of 48 days and 104 matches of pure football.</p>
+              <div class="tp-step__stats">
+                <div class="tp-step__stat"><span class="tp-step__stat-val">2</span><span class="tp-step__stat-key">Teams</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">1</span><span class="tp-step__stat-key">Trophy</span></div>
+                <div class="tp-step__stat"><span class="tp-step__stat-val">82 500</span><span class="tp-step__stat-key">Capacity</span></div>
+              </div>
+              <a href="venues.html" class="tp-step__cta btn btn--primary btn--filled">MetLife Stadium →</a>
+            </div>
+
+          </div><!-- /.tournament-phases__col -->
+        </div><!-- /.tournament-phases__inner -->
+      </section>
+
+      <!-- ============================================
+           STATS SHOWCASE — números grandes, fondo oscuro
+           Three.js: partículas doradas flotando detrás
+      ============================================ -->
+      <section class="stats-showcase" aria-label="Tournament by the numbers"
+               data-accent-trigger="editorial" data-theme-label="By the Numbers">
+        <!-- Canvas Three.js — partículas doradas flotando -->
+        <canvas class="stats-showcase__canvas" aria-hidden="true"></canvas>
+        <div class="stats-showcase__container">
+          <span class="stats-showcase__overline" data-reveal>By the Numbers</span>
+          <div class="stats-showcase__grid">
+            <div class="stats-showcase__item">
+              <span class="stats-showcase__number" data-count-up data-target="48">0</span>
+              <span class="stats-showcase__label">Nations</span>
+              <span class="stats-showcase__sub">First time at 48</span>
+            </div>
+            <div class="stats-showcase__item">
+              <span class="stats-showcase__number" data-count-up data-target="104">0</span>
+              <span class="stats-showcase__label">Matches</span>
+              <span class="stats-showcase__sub">Over 39 days</span>
+            </div>
+            <div class="stats-showcase__item">
+              <span class="stats-showcase__number" data-count-up data-target="16">0</span>
+              <span class="stats-showcase__label">Stadiums</span>
+              <span class="stats-showcase__sub">Across 3 countries</span>
+            </div>
+            <div class="stats-showcase__item">
+              <span class="stats-showcase__number">1</span>
+              <span class="stats-showcase__label">Trophy</span>
+              <span class="stats-showcase__sub">July 19 · MetLife</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           CINEMATIC QUOTE — pull quote editorial de impacto
+      ============================================ -->
+      <section class="cinematic-quote" aria-label="Tournament quote">
+        <span class="cinematic-quote__mark" aria-hidden="true">"</span>
+        <div class="cinematic-quote__inner">
+          <p class="cinematic-quote__text" data-text-reveal>"The <span class="cinematic-quote__accent">greatest</span> show<br>
+            on Earth returns — and this time,<br>
+            it's <span class="cinematic-quote__accent">bigger</span> than ever."
+          </p>
+          <div class="cinematic-quote__attribution" data-reveal data-delay="0.4">
+            <span class="cinematic-quote__author">FIFA World Cup 2026™</span>
+            <span class="cinematic-quote__role">USA · Canada · Mexico · June–July 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           PINNED STORY — capítulos narrativos
+           Se ancla y los textos cambian al hacer scroll
+      ============================================ -->
+      <section class="pinned-story" aria-label="The story of the 2026 World Cup"
+               data-accent-trigger="immersive" data-theme-label="The Story">
+        <!-- VIDEO — patrón: Panel01=imagen → pinned-story=vídeo -->
+        <div class="pinned-story__bg">
+          <video
+            class="pinned-story__bg-video"
+            data-video-bg data-video-lazy
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="/photos/photo-01.jpg"
+            aria-hidden="true"
+          >
+            <source data-src="/videos/ball-field.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="pinned-story__overlay"></div>
+
+        <!-- Progress bar lateral -->
+        <div class="pinned-story__progress-bar" aria-hidden="true"></div>
+
+        <!-- Dots de navegación -->
+        <div class="pinned-story__dots" aria-hidden="true">
+          <span class="pinned-story__dot is-active"></span>
+          <span class="pinned-story__dot"></span>
+          <span class="pinned-story__dot"></span>
+        </div>
+
+        <div class="pinned-story__inner">
+          <div class="pinned-story__text-col">
+
+            <!-- STEP 0 -->
+            <div class="pinned-story__step pinned-story__step--active" data-step="0">
+              <div class="pinned-story__eyebrow">
+                <span class="pinned-story__eyebrow-num" aria-hidden="true">01</span>
+                <span class="pinned-story__eyebrow-label">The Format</span>
+              </div>
+              <h2 class="pinned-story__heading">A Tournament<br>Reimagined</h2>
+              <p class="pinned-story__body">
+                For the first time in history, 48 nations compete at a World Cup.
+                The format is new: twelve groups of four, a Round of 32, more drama
+                and more upsets than ever before.
+              </p>
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="pinned-story__step" data-step="1">
+              <div class="pinned-story__eyebrow">
+                <span class="pinned-story__eyebrow-num" aria-hidden="true">02</span>
+                <span class="pinned-story__eyebrow-label">The Scale</span>
+              </div>
+              <h2 class="pinned-story__heading">Bigger.<br>Louder.<br>Bolder.</h2>
+              <p class="pinned-story__body">
+                104 matches across 39 days. From the opening whistle in Mexico City
+                to the final in New Jersey — the biggest World Cup in football history
+                unfolds across an entire continent.
+              </p>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="pinned-story__step" data-step="2">
+              <div class="pinned-story__eyebrow">
+                <span class="pinned-story__eyebrow-num" aria-hidden="true">03</span>
+                <span class="pinned-story__eyebrow-label">The Dream</span>
+              </div>
+              <h2 class="pinned-story__heading">One Trophy.<br>Endless<br>Stories.</h2>
+              <p class="pinned-story__body">
+                Every nation. Every player. Every fan. All chasing the same dream —
+                to lift the FIFA World Cup trophy at MetLife Stadium on July 19, 2026.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           STAGE TIMELINE
+      ============================================ -->
+      <section class="section section--sm section--dark"
+               data-accent-trigger="event" data-theme-label="From Groups to Glory">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div class="section-header__content">
+              <span class="section-header__overline">The Journey</span>
+              <h2 class="section-header__title">From Groups to Glory</h2>
+            </div>
+          </div>
+          <div class="stage-timeline" data-reveal>
+
+            <div class="stage-timeline__item is-active">
+              <span class="stage-timeline__teams">48</span>
+              <span class="stage-timeline__teams-label">teams</span>
+              <div class="stage-timeline__dot" aria-hidden="true"></div>
+              <span class="stage-timeline__label">Group Stage</span>
+              <span class="stage-timeline__count">72 matches · 12 groups</span>
+            </div>
+
+            <div class="stage-timeline__item is-upcoming">
+              <span class="stage-timeline__teams">32</span>
+              <span class="stage-timeline__teams-label">teams</span>
+              <div class="stage-timeline__dot" aria-hidden="true"></div>
+              <span class="stage-timeline__label">Round of 32</span>
+              <span class="stage-timeline__count">16 matches</span>
+            </div>
+
+            <div class="stage-timeline__item is-upcoming">
+              <span class="stage-timeline__teams">16</span>
+              <span class="stage-timeline__teams-label">teams</span>
+              <div class="stage-timeline__dot" aria-hidden="true"></div>
+              <span class="stage-timeline__label">Round of 16</span>
+              <span class="stage-timeline__count">8 matches</span>
+            </div>
+
+            <div class="stage-timeline__item is-upcoming">
+              <span class="stage-timeline__teams">8</span>
+              <span class="stage-timeline__teams-label">teams</span>
+              <div class="stage-timeline__dot" aria-hidden="true"></div>
+              <span class="stage-timeline__label">Quarter-finals</span>
+              <span class="stage-timeline__count">4 matches</span>
+            </div>
+
+            <div class="stage-timeline__item is-upcoming">
+              <span class="stage-timeline__teams">4</span>
+              <span class="stage-timeline__teams-label">teams</span>
+              <div class="stage-timeline__dot" aria-hidden="true"></div>
+              <span class="stage-timeline__label">Semi-finals</span>
+              <span class="stage-timeline__count">2 matches</span>
+            </div>
+
+            <div class="stage-timeline__item is-upcoming is-final">
+              <span class="stage-timeline__teams">2</span>
+              <span class="stage-timeline__teams-label">teams</span>
+              <div class="stage-timeline__dot" aria-hidden="true"></div>
+              <span class="stage-timeline__label">The Final</span>
+              <span class="stage-timeline__count">July 19 · MetLife</span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           FEATURED TEAMS
+      ============================================ -->
+      <section class="section section--dark-soft">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div class="section-header__content">
+              <span class="section-header__overline">The Contenders</span>
+              <h2 class="section-header__title">Top Ranked Nations</h2>
+              <p class="section-header__lead">The favorites entering the tournament's final stretch.</p>
+            </div>
+            <a href="team.html" class="btn btn--secondary btn--sm">All Teams →</a>
+          </div>
+          <div class="cards-grid cards-grid--4" data-reveal-stagger id="featured-teams">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           PHOTO DIVIDER — separador visual (match action)
+           Vídeo de fondo con acción de partido
+      ============================================ -->
+      <div class="photo-divider" data-parallax aria-hidden="true">
+        <!-- Imagen fallback -->
+        <!-- IMAGEN — patrón: pinned-story=vídeo → divider=imagen -->
+        <img
+          class="photo-divider__bg"
+          data-parallax-bg
+          src="/photos/photo-03.jpg"
+          alt=""
+          loading="lazy"
+        />
+        <div class="photo-divider__overlay"></div>
+        <span class="photo-divider__caption">MetLife Stadium · New Jersey · July 19, 2026</span>
+      </div>
+
+      <!-- ============================================
+           TICKER — headline animado
+      ============================================ -->
+      <div class="text-ticker" aria-hidden="true">
+        <div class="text-ticker__track">
+          <span class="text-ticker__item">48 Nations <span class="text-ticker__sep">·</span></span>
+          <span class="text-ticker__item">104 Matches <span class="text-ticker__sep">·</span></span>
+          <span class="text-ticker__item">16 Venues <span class="text-ticker__sep">·</span></span>
+          <span class="text-ticker__item">3 Host Nations <span class="text-ticker__sep">·</span></span>
+          <span class="text-ticker__item">1 Trophy <span class="text-ticker__sep">·</span></span>
+          <span class="text-ticker__item">July 19, 2026 <span class="text-ticker__sep">·</span></span>
+          <span class="text-ticker__item">World Cup 2026 <span class="text-ticker__sep">·</span></span>
+        </div>
+      </div>
+
+      <!-- ============================================
+           HOST NATIONS — USA / Canada / Mexico
+      ============================================ -->
+      <section class="host-nations" data-parallax aria-label="Three host nations"
+               data-accent-trigger="immersive" data-theme-label="Three Host Nations">
+        <!-- VIDEO — patrón: divider=imagen → host-nations=vídeo -->
+        <video
+          class="host-nations__bg-video"
+          data-video-bg data-video-lazy
+          autoplay muted loop playsinline
+          poster="/photos/photo-04.jpg"
+          aria-hidden="true"
+        >
+          <source data-src="/videos/fans-01.mp4" type="video/mp4">
+        </video>
+        <div class="host-nations__overlay"></div>
+        <div class="host-nations__content">
+          <span class="host-nations__eyebrow" data-reveal>Chapter 04 — The Hosts</span>
+          <h2 class="host-nations__heading" data-text-reveal>Three Nations,<br>One Dream</h2>
+          <div class="host-nations__flags">
+            <div class="host-nations__flag-item">
+              <img src="/flags/us.svg" class="host-nations__flag-img" alt="United States flag" loading="lazy" width="56" height="40">
+              <span class="host-nations__venues-count">11</span>
+              <span class="host-nations__flag-name">United States</span>
+            </div>
+            <div class="host-nations__flag-item">
+              <img src="/flags/mx.svg" class="host-nations__flag-img" alt="Mexico flag" loading="lazy" width="56" height="40">
+              <span class="host-nations__venues-count">3</span>
+              <span class="host-nations__flag-name">Mexico</span>
+            </div>
+            <div class="host-nations__flag-item">
+              <img src="/flags/ca.svg" class="host-nations__flag-img" alt="Canada flag" loading="lazy" width="56" height="40">
+              <span class="host-nations__venues-count">2</span>
+              <span class="host-nations__flag-name">Canada</span>
+            </div>
+          </div>
+          <p class="host-nations__lead" data-reveal>
+            From the historic Estadio Azteca in Mexico City to MetLife Stadium
+            in New Jersey — 16 iconic venues, one unforgettable summer.
+          </p>
+          <div class="host-nations__cta" data-reveal>
+            <a href="calendar.html" class="btn btn--primary btn--filled">View Full Schedule</a>
+            <a href="team.html" class="btn btn--secondary">Browse Teams</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           PHOTO PANEL 02 — Architecture / SYX Teaser
+      ============================================ -->
+      <section class="photo-panel photo-panel--gold" data-parallax aria-label="Built with SYX Design System"
+               data-accent-trigger="editorial" data-theme-label="Architecture">
+        <!-- IMAGEN — patrón: host-nations=vídeo → panel-arquitectura=imagen -->
+        <img
+          class="photo-panel__bg"
+          data-parallax-bg
+          src="/photos/photo-05.jpg"
+          alt="Football player on field"
+          loading="lazy"
+        />
+        <div class="photo-panel__overlay"></div>
+        <div class="photo-panel__content">
+          <span class="photo-panel__eyebrow" data-reveal>Architecture</span>
+          <h2 class="photo-panel__headline" data-text-reveal>
+            Built with<br>SYX Design<br>System v4
+          </h2>
+          <p class="photo-panel__lead" data-reveal>
+            7-layer token architecture. Native <code>@layer</code>. Atomic Design.
+            Three themes — zero component rewrites. Every pixel has a reason.
+          </p>
+          <div class="photo-panel__actions" data-reveal>
+            <a href="architecture.html" class="btn btn--primary btn--filled">Explore the Architecture</a>
+            <a href="https://pizarradas.github.io/syx/home" target="_blank" rel="noopener"
+               class="btn btn--secondary">SYX Design System →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           TOKEN LAYERS PREVIEW
+      ============================================ -->
+      <section class="section section--sm section--dark">
+        <div class="container container--narrow">
+          <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--layout-gap-3);">
+            <span class="section-header__overline" data-reveal>Token Architecture</span>
+            <h2 class="section-header__title" data-reveal style="text-align: center;">
+              The Design System Behind This
+            </h2>
+            <div class="cards-grid cards-grid--4" data-reveal-stagger style="width: 100%; margin-top: var(--layout-gap-4);">
+              <div class="token-layer-card" style="--layer-color: oklch(0.65 0.18 300);">
+                <span class="token-layer-card__layer">Layer 1</span>
+                <span class="token-layer-card__name">Primitives</span>
+                <span class="token-layer-card__desc">Raw values — colors, spacing, scale.</span>
+              </div>
+              <div class="token-layer-card" style="--layer-color: oklch(0.58 0.17 225);">
+                <span class="token-layer-card__layer">Layer 2</span>
+                <span class="token-layer-card__name">Semantic</span>
+                <span class="token-layer-card__desc">Contextual meaning — primary, success.</span>
+              </div>
+              <div class="token-layer-card" style="--layer-color: oklch(0.55 0.18 148);">
+                <span class="token-layer-card__layer">Layer 3</span>
+                <span class="token-layer-card__name">Components</span>
+                <span class="token-layer-card__desc">Per-component stable contracts.</span>
+              </div>
+              <div class="token-layer-card" style="--layer-color: oklch(0.68 0.165 70);">
+                <span class="token-layer-card__layer">Layer 4</span>
+                <span class="token-layer-card__name">Themes</span>
+                <span class="token-layer-card__desc">3 identities, zero component rewrites.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================================================
+         FOOTER
+    ================================================ -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">
+            <span class="site-footer__logo-mark" aria-hidden="true">
+              <span class="logo-icon" aria-hidden="true"></span>
+            </span>
+            <span class="site-footer__logo-name">WC 2026 Explorer</span>
+          </div>
+          <p class="site-footer__tagline">
+            An interactive editorial portfolio project showcasing SYX Design System architecture and World Cup 2026 data.
+          </p>
+        </div>
+        <div>
+          <p class="site-footer__col-title">Explore</p>
+          <ul class="site-footer__links">
+            <li><a href="tournament.html">Tournament</a></li>
+            <li><a href="team.html">Teams</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">
+          Data from football-data.org &amp; TheSportsDB. For portfolio purposes only. Not affiliated with FIFA.
+        </p>
+        <a href="https://pizarradas.github.io/syx/home" target="_blank" rel="noopener" class="site-footer__syx-badge">
+          Built with <strong>SYX v4</strong> Design System
+        </a>
+      </div>
+    </footer>
+
+  </div><!-- /.page-wrap -->
+
+</body>
+</html>
+
