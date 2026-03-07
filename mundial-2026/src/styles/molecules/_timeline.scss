@@ -1,0 +1,211 @@
+// ================================================
+// MOLECULE: STAGE TIMELINE
+// @layer syx.molecules
+// ================================================
+// Progresión horizontal de fases del torneo.
+// Muestra equipos restantes + nombre fase + partidos.
+// Diseño: embudo de eliminación — 48 → 2 equipos.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.molecules {
+
+  .stage-timeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: calc(8 * var(--base-measure)) calc(4 * var(--base-measure));
+    counter-reset: timeline-step;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar { display: none; }
+
+    @include breakpoint(mobile-only) {
+      scroll-snap-type: x mandatory;
+      padding-block: calc(5 * var(--base-measure)) calc(8 * var(--base-measure));
+      // scroll hint shadow
+      background-image: linear-gradient(to right, transparent 85%, oklch(0 0 0 / 0.08));
+    }
+
+    // ── Cada fase ──────────────────────────────────────────────────────
+    &__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: calc(32 * var(--base-measure));
+      position: relative;
+      padding-bottom: calc(4 * var(--base-measure));
+      @include transition(opacity);
+
+      @include breakpoint(mobile-only) {
+        min-width: calc(26 * var(--base-measure));
+        scroll-snap-align: start;
+      }
+
+      // Línea conectora entre fases
+      &::after {
+        content: '';
+        position: absolute;
+        // alineada con el centro del dot
+        top: calc(var(--mun-timeline-dot-size) * 1.5 + calc(14 * var(--base-measure)));
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: var(--mun-timeline-line-color);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      &:last-child::after { display: none; }
+
+      // ── Estados ────────────────────────────────────────────────────
+      &.is-past {
+        .stage-timeline__teams     { color: oklch(1 0 0 / 0.38); }
+        .stage-timeline__teams-label { color: oklch(1 0 0 / 0.22); }
+        .stage-timeline__dot       { background: oklch(1 0 0 / 0.30); border-color: transparent; }
+        .stage-timeline__label     { color: oklch(1 0 0 / 0.40); }
+        .stage-timeline__count     { color: oklch(1 0 0 / 0.25); }
+
+        &::after {
+          background: linear-gradient(
+            to right,
+            oklch(1 0 0 / 0.30),
+            oklch(1 0 0 / 0.18)
+          );
+        }
+      }
+
+      &.is-active {
+        .stage-timeline__teams     {
+          color: var(--semantic-color-secondary);
+          text-shadow: 0 0 24px oklch(from var(--semantic-color-secondary) l c h / 0.5);
+        }
+        .stage-timeline__teams-label { color: oklch(from var(--semantic-color-secondary) l c h / 0.7); }
+        .stage-timeline__dot       {
+          background: var(--semantic-color-secondary);
+          border-color: var(--semantic-color-secondary);
+          box-shadow:
+            0 0 0 5px oklch(from var(--semantic-color-secondary) l c h / 0.18),
+            0 0 16px 4px oklch(from var(--semantic-color-secondary) l c h / 0.35);
+          width: calc(var(--mun-timeline-dot-size) * 1.5);
+          height: calc(var(--mun-timeline-dot-size) * 1.5);
+          animation: timeline-pulse 2.4s ease-in-out infinite;
+        }
+        .stage-timeline__label     {
+          color: oklch(1 0 0 / 0.95);
+          font-weight: 700;
+        }
+        .stage-timeline__count     { color: oklch(from var(--semantic-color-secondary) l c h / 0.75); }
+
+        // Fondo sutil detrás del item activo
+        &::before {
+          content: '';
+          position: absolute;
+          inset: -8px -4px;
+          background: oklch(from var(--semantic-color-secondary) l c h / 0.07);
+          border: 1px solid oklch(from var(--semantic-color-secondary) l c h / 0.18);
+          border-radius: calc(3 * var(--base-measure));
+          z-index: -1;
+        }
+      }
+
+      &.is-upcoming {
+        .stage-timeline__teams     { color: oklch(1 0 0 / 0.22); }
+        .stage-timeline__teams-label { color: oklch(1 0 0 / 0.14); }
+        .stage-timeline__dot       {
+          background: transparent;
+          border-color: oklch(1 0 0 / 0.22);
+          border-style: dashed;
+        }
+        .stage-timeline__label     { color: oklch(1 0 0 / 0.30); }
+        .stage-timeline__count     { color: oklch(1 0 0 / 0.18); }
+      }
+
+      // Variante Final — tratamiento especial
+      &.is-final .stage-timeline__label {
+        position: relative;
+
+        &::before {
+          content: '★';
+          font-size: 0.6em;
+          vertical-align: super;
+          margin-right: 2px;
+          color: var(--semantic-color-secondary);
+          opacity: 0.8;
+        }
+      }
+    }
+
+    // ── Número de equipos (gran número) ────────────────────────────────
+    &__teams {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(8 * var(--base-measure)), 4vw, calc(18 * var(--base-measure)));
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: oklch(1 0 0 / 0.85);
+      margin-bottom: calc(0.5 * var(--base-measure));
+      z-index: 1;
+    }
+
+    &__teams-label {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2 * var(--base-measure));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.32);
+      margin-bottom: calc(5 * var(--base-measure));
+      z-index: 1;
+    }
+
+    // ── Dot — marcador en la línea ───────────────────────────────────────
+    &__dot {
+      width: var(--mun-timeline-dot-size);
+      height: var(--mun-timeline-dot-size);
+      border-radius: 50%;
+      border: 2px solid var(--mun-timeline-dot-active);
+      background: transparent;
+      z-index: 1;
+      @include transition(background-color, box-shadow, width, height);
+      flex-shrink: 0;
+      margin-bottom: calc(5 * var(--base-measure));
+    }
+
+    // ── Etiqueta de la fase ──────────────────────────────────────────────
+    &__label {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.8 * var(--base-measure));
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.75);
+      text-align: center;
+      @include transition(color);
+      z-index: 1;
+    }
+
+    // ── Contador de partidos / fecha ─────────────────────────────────────
+    &__count {
+      font-size: calc(2.2 * var(--base-measure));
+      color: oklch(1 0 0 / 0.38);
+      text-align: center;
+      margin-top: calc(var(--base-measure));
+      z-index: 1;
+    }
+  }
+
+  // ── Animación del dot activo ──────────────────────────────────────────
+  @keyframes timeline-pulse {
+    0%, 100% { box-shadow:
+      0 0 0 5px oklch(from var(--semantic-color-secondary) l c h / 0.18),
+      0 0 16px 4px oklch(from var(--semantic-color-secondary) l c h / 0.35);
+    }
+    50% { box-shadow:
+      0 0 0 8px oklch(from var(--semantic-color-secondary) l c h / 0.10),
+      0 0 28px 8px oklch(from var(--semantic-color-secondary) l c h / 0.22);
+    }
+  }
+}

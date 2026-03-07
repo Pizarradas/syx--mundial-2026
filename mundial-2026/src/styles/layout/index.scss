@@ -1,0 +1,7 @@
+// LAYOUT INDEX
+// ===============================================
+// grids/grid se carga directamente en main.scss (como *)
+// para preservar el mixin layout-grid() en el namespace global.
+@forward 'grids/grid';
+@forward 'page-layout';
+@forward 'cards-grid';

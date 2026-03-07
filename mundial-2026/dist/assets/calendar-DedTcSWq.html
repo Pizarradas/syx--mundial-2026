@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-syx-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar · WC 2026 Story Explorer</title>
+  <meta name="description" content="Full FIFA World Cup 2026 match schedule — filter by stage, group or status." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Resource hints -->
+  <link rel="modulepreload" href="./src/app/calendar.js" />
+  <link rel="prefetch" href="tournament.html" as="document" />
+  <link rel="prefetch" href="match.html" as="document" />
+  <link rel="dns-prefetch" href="https://api.football-data.org" />
+  <link rel="dns-prefetch" href="https://www.thesportsdb.com" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="site-nav__inner">
+        <a href="index.html" class="site-nav__logo"><span class="site-nav__logo-mark">
+            <span class="logo-icon" role="img" aria-label="World Cup trophy"></span>
+          </span><span class="site-nav__logo-text"><span class="site-nav__logo-title">WC 2026</span><span class="site-nav__logo-sub">Story Explorer</span></span></a>
+        <ul class="site-nav__links" role="list">
+          <li class="site-nav__link"><a href="index.html">Home</a></li>
+          <li class="site-nav__link"><a href="tournament.html">Tournament</a></li>
+          <li class="site-nav__link"><a href="team.html">Teams</a></li>
+          <li class="site-nav__link"><a href="compare.html">Compare</a></li>
+          <li class="site-nav__link"><a href="calendar.html">Calendar</a></li>
+          <li class="site-nav__link"><a href="venues.html">Venues</a></li>
+        </ul>
+        <button class="site-nav__hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+      <div class="site-nav__mobile" id="mobile-menu">
+        <a href="index.html">Home</a><a href="tournament.html">Tournament</a><a href="team.html">Teams</a>
+        <a href="compare.html">Compare</a><a href="calendar.html">Calendar</a><a href="venues.html">Venues</a>
+      </div>
+    </nav>
+
+    <main class="page-main" id="main-content">
+
+      <!-- HERO -->
+      <section class="section" style="background-color: var(--semantic-color-bg-inverse); color: var(--semantic-color-text-inverse); padding-bottom: calc(12 * var(--base-measure));">
+        <div class="container">
+          <nav class="editorial-breadcrumb" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.5);">
+            <a href="index.html" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.7);">Home</a>
+            <span class="editorial-breadcrumb__sep">&rsaquo;</span>
+            <span aria-current="page">Calendar</span>
+          </nav>
+          <div style="max-width: calc(200 * var(--base-measure)); display: flex; flex-direction: column; gap: var(--layout-gap-3); margin-top: var(--layout-gap-4);">
+            <span class="section-header__overline" style="color: var(--semantic-color-secondary);">FIFA World Cup 2026</span>
+            <h1 style="font-family: var(--semantic-font-family-heading); font-size: clamp(calc(10*var(--base-measure)), 6vw, calc(18*var(--base-measure))); font-weight: 700; color: var(--semantic-color-text-inverse); line-height: 1; letter-spacing: -0.03em;">Match Calendar</h1>
+            <p style="font-size: calc(4.5*var(--base-measure)); line-height: 1.6; color: oklch(from var(--semantic-color-text-inverse) l c h / 0.75); max-width: calc(160*var(--base-measure));">
+              104 matches across 16 venues. Filter by stage or status to find exactly what you're looking for.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section class="section section--sm" style="background-color: var(--semantic-color-bg-secondary); border-bottom: 1px solid var(--semantic-color-border-subtle);">
+        <div class="container">
+          <div style="display: flex; flex-direction: column; gap: var(--layout-gap-3);">
+
+            <!-- Stage filter -->
+            <div>
+              <span style="display: block; font-family: var(--semantic-font-family-primary-bold); font-size: calc(2.5*var(--base-measure)); letter-spacing: 0.08em; text-transform: uppercase; color: var(--semantic-color-text-tertiary); margin-bottom: var(--layout-gap-1);">Stage</span>
+              <div id="stage-filter" style="display: flex; flex-wrap: wrap; gap: var(--layout-gap-1);">
+                <button class="btn btn--secondary is-active" data-stage="" style="font-size: calc(3*var(--base-measure));">All Stages</button>
+                <button class="btn btn--secondary" data-stage="groups" style="font-size: calc(3*var(--base-measure));">Group Stage</button>
+                <button class="btn btn--secondary" data-stage="r32" style="font-size: calc(3*var(--base-measure));">Round of 32</button>
+                <button class="btn btn--secondary" data-stage="r16" style="font-size: calc(3*var(--base-measure));">Round of 16</button>
+                <button class="btn btn--secondary" data-stage="qf" style="font-size: calc(3*var(--base-measure));">Quarter-finals</button>
+                <button class="btn btn--secondary" data-stage="sf" style="font-size: calc(3*var(--base-measure));">Semi-finals</button>
+                <button class="btn btn--secondary" data-stage="final" style="font-size: calc(3*var(--base-measure));">Final</button>
+              </div>
+            </div>
+
+            <!-- Status filter -->
+            <div>
+              <span style="display: block; font-family: var(--semantic-font-family-primary-bold); font-size: calc(2.5*var(--base-measure)); letter-spacing: 0.08em; text-transform: uppercase; color: var(--semantic-color-text-tertiary); margin-bottom: var(--layout-gap-1);">Status</span>
+              <div id="status-filter" style="display: flex; flex-wrap: wrap; gap: var(--layout-gap-1);">
+                <button class="btn btn--secondary is-active" data-status="" style="font-size: calc(3*var(--base-measure));">All</button>
+                <button class="btn btn--secondary" data-status="scheduled" style="font-size: calc(3*var(--base-measure));">Upcoming</button>
+                <button class="btn btn--secondary" data-status="live" style="font-size: calc(3*var(--base-measure));">Live</button>
+                <button class="btn btn--secondary" data-status="finished" style="font-size: calc(3*var(--base-measure));">Finished</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR CONTENT -->
+      <section class="section">
+        <div class="container">
+          <div id="calendar-content">
+            <div class="empty-state">
+              <p class="empty-state__title">Loading schedule&hellip;</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand"><div class="site-footer__logo"><span class="site-footer__logo-mark">
+              <span class="logo-icon" aria-hidden="true"></span>
+            </span><span class="site-footer__logo-name">WC 2026 Explorer</span></div><p class="site-footer__tagline">Interactive editorial portfolio built with SYX Design System.</p></div>
+        <div><p class="site-footer__col-title">Explore</p><ul class="site-footer__links"><li><a href="tournament.html">Tournament</a></li><li><a href="team.html">Teams</a></li><li><a href="compare.html">Compare</a></li><li><a href="calendar.html">Calendar</a></li></ul></div>
+        <div><p class="site-footer__col-title">SYX</p><ul class="site-footer__links"><li><a href="https://pizarradas.github.io/syx/home" target="_blank" rel="noopener">SYX Design System</a></li><li><a href="https://pizarradas.github.io/syx/docs" target="_blank" rel="noopener">Documentation</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><p class="site-footer__copy">&copy; 2026 Jos&eacute; Luis Pizarro Feo. Data from football-data.org. Portfolio purposes only.</p><a href="https://pizarradas.github.io/syx/home" target="_blank" rel="noopener" class="site-footer__syx-badge">Built with <strong>SYX v4</strong></a></div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app/calendar.js"></script>
+</body>
+</html>

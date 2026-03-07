@@ -1,0 +1,57 @@
+// ================================================
+// MOLECULE: MATCH DAY GROUP
+// @layer syx.molecules
+// ================================================
+// Grupo de partidos de un mismo día en el Calendar.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.molecules {
+
+  .match-day-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap-2);
+
+    &__header {
+      display: flex;
+      align-items: center;
+      gap: var(--layout-gap-2);
+      @include padding(var(--layout-pad-2) 0);
+      border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+      position: sticky;
+      top: calc(16 * var(--base-measure));
+      background-color: var(--semantic-color-bg-primary);
+      z-index: 10;
+
+      @include breakpoint(mobile-only) {
+        top: calc(14 * var(--base-measure));
+      }
+    }
+
+    &__date {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(5 * var(--base-measure));
+      font-weight: 700;
+      color: var(--semantic-color-text-primary);
+    }
+
+    &__day-name {
+      font-size: calc(3 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+    }
+
+    &__count {
+      margin-left: auto;
+      font-size: calc(2.5 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+    }
+
+    &__matches {
+      display: flex;
+      flex-direction: column;
+      gap: var(--layout-gap-2);
+    }
+  }
+}

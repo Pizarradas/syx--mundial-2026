@@ -1,0 +1,76 @@
+// ================================================
+// MOLECULE: DATA STRIP
+// @layer syx.molecules
+// ================================================
+// Franja de estadísticas horizontales.
+// Usada en: Team Detail, Compare, Home stats band.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.molecules {
+
+  .data-strip {
+    background-color: var(--mun-data-strip-bg);
+    border: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+    border-radius: var(--theme-radius);
+    @include padding(var(--mun-data-strip-padding));
+    display: flex;
+    gap: var(--mun-data-strip-gap);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+
+    &__item {
+      flex: 1;
+      min-width: calc(20 * var(--base-measure));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(1.5 * var(--base-measure));
+      text-align: center;
+      position: relative;
+
+      & + & {
+        border-left: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+        @include padding(0 0 0 var(--mun-data-strip-gap));
+      }
+    }
+
+    &__value {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(6 * var(--base-measure)), 3vw, calc(9 * var(--base-measure)));
+      font-weight: 700;
+      color: var(--semantic-color-text-primary);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    &__label {
+      font-size: clamp(calc(2 * var(--base-measure)), 1.5vw, calc(2.5 * var(--base-measure)));
+      font-family: var(--semantic-font-family-primary-bold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--semantic-color-text-tertiary);
+    }
+
+    &__sub {
+      font-size: calc(2.5 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+      margin-top: calc(-0.5 * var(--base-measure));
+    }
+
+    &__value--win  { color: var(--mun-score-win-text); }
+    &__value--loss { color: var(--mun-score-loss-text); }
+    &__value--draw { color: var(--mun-score-draw-text); }
+
+    &--compact {
+      @include padding(var(--layout-pad-2));
+      gap: var(--layout-gap-2);
+
+      .data-strip__value { font-size: calc(7 * var(--base-measure)); }
+      .data-strip__label { font-size: calc(2 * var(--base-measure)); }
+    }
+  }
+}

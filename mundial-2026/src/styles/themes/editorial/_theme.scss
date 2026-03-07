@@ -1,0 +1,176 @@
+// ================================================
+// EDITORIAL THEME — Mundial 2026
+// ================================================
+// Identidad: limpio, tipográfico, premium, periodístico.
+// Mascota: Tezcat (jaguar, México 🇲🇽) — ámbar dorado + tinta editorial.
+// El dorado de las manchas del jaguar = el trofeo, el prestigio, México.
+// Baseline arquitectónico — se activa por defecto.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@mixin theme-editorial {
+
+  :root[data-syx-theme="editorial"],
+  :root:not([data-syx-theme]) {
+
+    // ------------------------------------------------
+    // SECCIÓN 1: PRIMITIVOS — rebind de la paleta
+    // ------------------------------------------------
+
+    --primitive-space-base: 0.25rem;
+
+    // Primario: tinta editorial (azul-negro profundo)
+    --primitive-color-blue-500: oklch(0.22 0.045 262.0);
+    --primitive-color-blue-400: oklch(0.35 0.040 260.0);
+    --primitive-color-blue-50:  oklch(0.97 0.008 260.0);
+
+    // Secundario: ámbar dorado — manchas de Tezcat el jaguar 🇲🇽
+    --primitive-color-cyan-500: oklch(0.68 0.155 66);
+    --primitive-color-cyan-200: oklch(0.88 0.085 68);
+
+    // Acento: escarlata (destaques, breaking news)
+    --primitive-color-orange-500: oklch(0.55 0.220 28.0);
+
+    // States
+    --primitive-color-success-500: oklch(0.55 0.180 148.0);
+    --primitive-color-error-500:   oklch(0.55 0.220 28.0);
+    --primitive-color-warning-500: oklch(0.65 0.160 72.0);
+
+    // Tipografía
+    --primitive-font-family-primary:      "Crimson Pro", "Georgia", serif;
+    --primitive-font-family-bold:         "Crimson Pro", "Georgia", serif;
+    --primitive-font-family-syne-medium:  "Outfit", system-ui, sans-serif;
+    --primitive-font-family-syne-bold:    "Outfit", system-ui, sans-serif;
+    --primitive-font-family-inter:        "Outfit", system-ui, sans-serif;
+
+    // ------------------------------------------------
+    // SECCIÓN 2: TOKENS SEMÁNTICOS
+    // ------------------------------------------------
+
+    --base-measure: var(--primitive-space-base);
+
+    // Color identitario
+    --semantic-color-primary:           var(--primitive-color-blue-500);
+    --semantic-color-secondary:         var(--primitive-color-cyan-500); // ámbar Tezcat
+    --semantic-color-tertiary:          var(--primitive-color-orange-500);
+    --semantic-color-quaternary:        var(--primitive-color-blue-400);
+    --semantic-color-placeholder:       var(--primitive-color-blue-500);
+    --semantic-color-link-default:      var(--primitive-color-blue-500);
+    --semantic-focus-ring-color:        var(--primitive-color-blue-500);
+
+    // Hover
+    --semantic-color-state-hover-primary:    oklch(0.35 0.040 260.0);
+    --semantic-color-state-hover-secondary:  oklch(0.56 0.140 68.0);
+
+    // Text — papel y tinta
+    --semantic-color-text-primary:   oklch(0.12 0.010 260.0);
+    --semantic-color-text-secondary: oklch(0.32 0.012 255.0);
+    --semantic-color-text-tertiary:  oklch(0.50 0.010 255.0);
+    --semantic-color-text-inverse:   oklch(0.98 0.006 70.0);
+    --semantic-color-text-disabled:  oklch(0.70 0.006 255.0);
+
+    // Backgrounds — papel cálido
+    --semantic-color-bg-primary:   oklch(0.98 0.006 70.0);
+    --semantic-color-bg-secondary: oklch(0.95 0.010 70.0);
+    --semantic-color-bg-tertiary:  oklch(0.92 0.012 70.0);
+    --semantic-color-bg-inverse:   oklch(0.12 0.010 260.0);
+
+    // Borders
+    --semantic-color-border-subtle:  oklch(0.88 0.010 70.0);
+    --semantic-color-border-default: oklch(0.80 0.010 70.0);
+    --semantic-color-border-strong:  oklch(0.60 0.015 255.0);
+    --semantic-border-width: 1px;
+
+    // Status tones
+    --semantic-tone-success-bg: var(--primitive-color-success-500);
+    --semantic-tone-error-bg:   var(--primitive-color-error-500);
+    --semantic-tone-warning-bg: var(--primitive-color-warning-500);
+
+    // Selection
+    --semantic-color-selection-text: oklch(0.98 0.006 70.0);
+    --semantic-color-selection-bg:   var(--primitive-color-blue-500);
+    --reset-selection-color:         var(--semantic-color-selection-text);
+    --reset-selection-bg:            var(--semantic-color-selection-bg);
+
+    // Fonts
+    --semantic-font-family-primary:       var(--primitive-font-family-inter);
+    --semantic-font-family-primary-bold:  var(--primitive-font-family-bold);
+    --semantic-font-family-heading:       var(--primitive-font-family-primary);
+    --semantic-font-family-mono:          'JetBrains Mono', 'Fira Code', monospace;
+    --font-weight-1: var(--primitive-font-family-syne-medium);
+    --font-weight-2: var(--primitive-font-family-syne-bold);
+    --font-bold:     var(--font-weight-2);
+
+    // Shadows — papel leve
+    --semantic-shadow-sm: 0 1px 3px oklch(0.12 0.010 260.0 / 0.06),
+                          0 2px 8px oklch(0.12 0.010 260.0 / 0.04);
+    --semantic-shadow-md: 0 2px 8px oklch(0.12 0.010 260.0 / 0.08),
+                          0 6px 20px oklch(0.12 0.010 260.0 / 0.05);
+    --semantic-shadow-card: 0 1px 4px oklch(0.12 0.010 260.0 / 0.05),
+                            0 4px 16px oklch(0.12 0.010 260.0 / 0.04);
+
+    // Filters
+    --filter-primary:   brightness(0) saturate(100%) invert(8%) sepia(30%) saturate(2000%) hue-rotate(210deg) brightness(90%);
+    --filter-secondary: brightness(0) saturate(100%) invert(72%) sepia(60%) saturate(1200%) hue-rotate(5deg) brightness(100%);
+
+    // Layout
+    --layout-max-width:  calc(360 * var(--base-measure));
+    --layout-pad-1: calc(2 * var(--base-measure));
+    --layout-gap-1: calc(var(--base-measure));
+    --layout-pad-2: calc(3 * var(--base-measure));
+    --layout-gap-2: calc(3 * var(--base-measure));
+    --layout-pad-3: calc(4 * var(--base-measure));
+    --layout-gap-3: calc(4 * var(--base-measure));
+    --layout-pad-4: calc(5 * var(--base-measure));
+    --layout-gap-4: calc(5 * var(--base-measure));
+    --layout-pad-5: calc(6 * var(--base-measure));
+    --layout-gap-5: calc(6 * var(--base-measure));
+    --scope-1: calc(2 * var(--base-measure));
+    --scope-2: calc(2.5 * var(--base-measure));
+    --scope-3: calc(3 * var(--base-measure));
+    --scope-4: calc(4 * var(--base-measure));
+    --scope-5: calc(5 * var(--base-measure));
+
+    // Theme architecture
+    --theme-focus:           0 0 0.313rem 0 var(--semantic-focus-ring-color);
+    --theme-w-border:        calc(var(--base-measure) / 2);
+    --theme-focus-ring-width: 2px;
+    --theme-radius:          calc(2 * var(--base-measure));
+    --theme-transition-speed: 220ms;
+
+    // Typography scale
+    --reset-html-font:          normal normal 400 17px/26px var(--primitive-font-family-inter);
+    --reset-body-font-size:     calc(4.25 * var(--base-measure));
+    --reset-body-line-height:   calc(6.5 * var(--base-measure));
+    --reset-h-font-family:      var(--primitive-font-family-primary);
+    --reset-h1-size:            calc(14 * var(--base-measure));
+    --reset-h1-line-height:     calc(14 * var(--base-measure));
+    --reset-h1-letter-spacing:  -0.04em;
+    --reset-h2-size:            calc(10 * var(--base-measure));
+    --reset-h2-line-height:     calc(11 * var(--base-measure));
+    --reset-h2-letter-spacing:  -0.02em;
+    --reset-h3-size:            calc(7 * var(--base-measure));
+    --reset-h3-line-height:     calc(8 * var(--base-measure));
+    --reset-h4-size:            calc(5 * var(--base-measure));
+    --reset-h4-line-height:     calc(6 * var(--base-measure));
+    --reset-h5-size:            calc(4 * var(--base-measure));
+    --reset-h5-line-height:     calc(5 * var(--base-measure));
+    --reset-h6-size:            calc(3 * var(--base-measure));
+    --reset-h6-line-height:     calc(4 * var(--base-measure));
+
+    // Buttons
+    --btn-primary-text:        var(--semantic-color-primary);
+    --btn-primary-filled-text: oklch(0.98 0.006 70.0);
+    --btn-secondary-text:      var(--semantic-color-secondary);
+    --btn-secondary-filled-text: oklch(0.12 0.010 260.0);
+    --btn-tertiary-text:       var(--semantic-color-tertiary);
+    --btn-tertiary-filled-text: oklch(0.98 0.006 70.0);
+
+    // Token overrides para componentes Mundial
+    --mun-match-card-bg:     oklch(1 0 0);
+    --mun-match-card-shadow: 0 1px 4px oklch(0.12 0.010 260.0 / 0.05), 0 4px 16px oklch(0.12 0.010 260.0 / 0.03);
+    --mun-hero-overlay-start: oklch(0.12 0.010 260.0 / 0.80);
+    --mun-hero-overlay-end:   oklch(0.12 0.010 260.0 / 0.10);
+  }
+}

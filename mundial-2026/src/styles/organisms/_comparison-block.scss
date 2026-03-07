@@ -1,0 +1,472 @@
+// ================================================
+// ORGANISM: COMPARISON BLOCK
+// @layer syx.organisms  (corregido desde syx.molecules)
+// ================================================
+// Bloque de comparación espejado entre dos equipos.
+// Cada stat tiene una barra proporcional bilateral.
+// Usado en: Compare Teams
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .compare-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--layout-gap-4);
+    @include padding(var(--layout-pad-4) 0);
+    border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+
+    @include breakpoint(mobile-only) {
+      grid-template-columns: 1fr;
+      gap: var(--layout-gap-3);
+      @include padding(var(--layout-pad-3) 0);
+    }
+
+    &__team {
+      display: flex;
+      flex-direction: column;
+      gap: var(--layout-gap-2);
+
+      &--a { align-items: flex-end; text-align: right; }
+      &--b { align-items: flex-start; text-align: left; }
+
+      @include breakpoint(mobile-only) {
+        &--a, &--b {
+          flex-direction: row;
+          align-items: center;
+          text-align: left;
+          gap: var(--layout-gap-2);
+        }
+      }
+    }
+
+    &__flag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+
+      .flag-svg {
+        width: auto;
+        height: calc(14 * var(--base-measure));
+        max-width: calc(20 * var(--base-measure));
+        aspect-ratio: 4 / 3;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px oklch(0 0 0 / 0.3);
+      }
+
+      .flag-placeholder {
+        font-size: calc(5 * var(--base-measure));
+        height: calc(14 * var(--base-measure));
+        padding: 0 calc(4 * var(--base-measure));
+      }
+
+      @include breakpoint(mobile-only) {
+        .flag-svg { height: calc(10 * var(--base-measure)); }
+      }
+    }
+
+    &__name {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(8 * var(--base-measure));
+      font-weight: 700;
+      letter-spacing: var(--reset-h2-letter-spacing);
+      color: var(--semantic-color-text-primary);
+      line-height: 1.1;
+
+      @include breakpoint(mobile-only) {
+        font-size: calc(6 * var(--base-measure));
+      }
+    }
+
+    &__group {
+      font-size: calc(3 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+    }
+
+    &__vs {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(6 * var(--base-measure));
+      font-weight: 700;
+      color: var(--semantic-color-text-tertiary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+
+      @include breakpoint(mobile-only) {
+        justify-self: center;
+        font-size: calc(4 * var(--base-measure));
+      }
+    }
+  }
+
+  .compare-stat {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--layout-gap-3);
+    @include padding(var(--layout-pad-2) 0);
+    border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+
+    @include breakpoint(mobile-only) {
+      gap: var(--layout-gap-1);
+    }
+
+    &__value {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(4 * var(--base-measure)), 3vw, calc(6 * var(--base-measure)));
+      font-weight: 700;
+      color: var(--semantic-color-text-primary);
+
+      &--a { text-align: right; }
+      &--b { text-align: left; }
+
+      &--winner { color: var(--semantic-color-primary); }
+    }
+
+    &__label {
+      font-size: clamp(calc(2 * var(--base-measure)), 1.5vw, calc(2.5 * var(--base-measure)));
+      font-family: var(--semantic-font-family-primary-bold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--semantic-color-text-tertiary);
+      text-align: center;
+      min-width: calc(20 * var(--base-measure));
+    }
+
+    &__bars {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr var(--layout-gap-3) 1fr;
+      align-items: center;
+      gap: 0;
+    }
+
+    &__bar {
+      height: var(--mun-compare-stat-bar-height);
+      border-radius: var(--mun-compare-stat-radius);
+      background-color: var(--semantic-color-border-subtle);
+      overflow: hidden;
+      position: relative;
+
+      &-fill {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        border-radius: var(--mun-compare-stat-radius);
+        @include transition(width);
+
+        &--a {
+          right: 0;
+          background-color: var(--mun-compare-team-a);
+        }
+
+        &--b {
+          left: 0;
+          background-color: var(--mun-compare-team-b);
+        }
+      }
+    }
+
+    &__divider { width: var(--layout-gap-3); }
+  }
+
+  // ── Sección contenedora ──────────────────────────────────────────────
+  .team-selector-section {
+    background: var(--semantic-color-bg-secondary);
+    border-bottom: 2px solid var(--semantic-color-border-subtle);
+    @include padding(calc(12 * var(--base-measure)) 0);
+
+    @include breakpoint(mobile-only) {
+      @include padding(calc(8 * var(--base-measure)) 0);
+    }
+  }
+
+  // ── Team Selector ─────────────────────────────────────────────────────
+  .team-selector {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    align-items: stretch;
+    border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+    border-radius: calc(var(--theme-radius) * 1.5);
+    overflow: hidden;
+    box-shadow: 0 4px 24px oklch(0 0 0 / 0.06);
+
+    @include breakpoint(mobile-only) {
+      grid-template-columns: 1fr;
+      border-radius: var(--theme-radius);
+      overflow: visible;
+      border: none;
+      box-shadow: none;
+      gap: var(--layout-gap-2);
+    }
+
+    // ── Slot (each team side) ──────────────────────────────────────────
+    &__slot {
+      display: flex;
+      flex-direction: column;
+      gap: calc(2 * var(--base-measure));
+      @include padding(var(--layout-pad-4));
+      background-color: var(--semantic-color-bg-primary);
+      @include transition(background-color);
+
+      &:focus-within {
+        background-color: oklch(from var(--semantic-color-primary) l c h / 0.03);
+      }
+
+      @include breakpoint(mobile-only) {
+        border: var(--semantic-border-width) solid var(--semantic-color-border-default);
+        border-radius: var(--theme-radius);
+        @include padding(var(--layout-pad-3));
+
+        &:focus-within {
+          border-color: var(--semantic-color-primary);
+        }
+      }
+    }
+
+    // ── Eyebrow label ──────────────────────────────────────────────────
+    &__slot-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: calc(2 * var(--base-measure));
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--semantic-color-text-tertiary);
+    }
+
+    &__slot-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(6 * var(--base-measure));
+      height: calc(6 * var(--base-measure));
+      border-radius: 50%;
+      font-size: calc(2.5 * var(--base-measure));
+      font-weight: 700;
+      font-family: var(--semantic-font-family-heading);
+      letter-spacing: 0;
+
+      &--a {
+        background-color: var(--mun-compare-team-a);
+        color: oklch(1 0 0);
+      }
+      &--b {
+        background-color: var(--mun-compare-team-b);
+        color: oklch(1 0 0);
+      }
+    }
+
+    // ── Select wrapper ─────────────────────────────────────────────────
+    &__select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    &__select {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--semantic-color-border-subtle);
+      border-radius: 0;
+      @include padding(calc(2.5 * var(--base-measure)) calc(9 * var(--base-measure)) calc(2.5 * var(--base-measure)) 0);
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(4.5 * var(--base-measure)), 2.5vw, calc(7 * var(--base-measure)));
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--semantic-color-text-primary);
+      cursor: pointer;
+      min-height: 52px;
+      @include transition(border-color, color);
+
+      &:focus {
+        outline: none;
+        border-bottom-color: var(--semantic-color-primary);
+        color: var(--semantic-color-text-primary);
+      }
+
+      &:has(option:not(:first-child):checked) {
+        color: var(--semantic-color-text-primary);
+      }
+
+      @include breakpoint(mobile-only) {
+        font-size: calc(4 * var(--base-measure));
+        min-height: 48px;
+      }
+    }
+
+    &__caret-icon {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: calc(5 * var(--base-measure));
+      height: calc(5 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+      pointer-events: none;
+      @include transition(transform);
+    }
+
+    &__select-wrap:focus-within &__caret-icon {
+      transform: translateY(-50%) rotate(180deg);
+      color: var(--semantic-color-primary);
+    }
+
+    // ── Hint text below select ─────────────────────────────────────────
+    &__hint {
+      font-size: calc(2.5 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+      margin-top: calc(var(--base-measure));
+
+      @include breakpoint(mobile-only) {
+        display: none;
+      }
+    }
+
+    // ── VS Divider ─────────────────────────────────────────────────────
+    &__divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include padding(var(--layout-pad-3) var(--layout-pad-3));
+      background: var(--semantic-color-bg-secondary);
+      border-left: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+      border-right: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+
+      @include breakpoint(mobile-only) {
+        @include padding(0);
+        background: transparent;
+        border: none;
+      }
+    }
+
+    &__vs-ring {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(14 * var(--base-measure));
+      height: calc(14 * var(--base-measure));
+      border-radius: 50%;
+      background: var(--semantic-color-bg-primary);
+      border: 2px solid var(--semantic-color-border-default);
+      box-shadow: 0 2px 12px oklch(0 0 0 / 0.06);
+      flex-shrink: 0;
+
+      @include breakpoint(mobile-only) {
+        width: calc(12 * var(--base-measure));
+        height: calc(12 * var(--base-measure));
+        margin: 0 auto;
+      }
+    }
+
+    &__vs-text {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(4.5 * var(--base-measure));
+      font-weight: 700;
+      color: var(--semantic-color-text-tertiary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    // Legacy support
+    &__label {
+      font-size: calc(2.5 * var(--base-measure));
+      font-family: var(--semantic-font-family-primary-bold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--semantic-color-text-tertiary);
+    }
+    &__arrow, &__vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(10 * var(--base-measure));
+      height: calc(10 * var(--base-measure));
+      border-radius: 50%;
+      border: 1px solid var(--semantic-color-border-subtle);
+      background: var(--semantic-color-bg-secondary);
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(3.5 * var(--base-measure));
+      font-weight: 700;
+      color: var(--semantic-color-text-secondary);
+      flex-shrink: 0;
+    }
+  }
+
+  // ── Empty / Prompt state ───────────────────────────────────────────────
+  .compare-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--layout-gap-3);
+    @include padding(calc(16 * var(--base-measure)) 0);
+
+    @include breakpoint(mobile-only) {
+      @include padding(calc(10 * var(--base-measure)) 0);
+    }
+
+    &__graphic {
+      position: relative;
+      width: calc(32 * var(--base-measure));
+      height: calc(20 * var(--base-measure));
+      margin-bottom: var(--layout-gap-2);
+    }
+
+    &__circle {
+      position: absolute;
+      width: calc(18 * var(--base-measure));
+      height: calc(18 * var(--base-measure));
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+
+      &--a {
+        left: 0;
+        border: 2px solid var(--mun-compare-team-a);
+        background: oklch(from var(--mun-compare-team-a) l c h / 0.08);
+      }
+      &--b {
+        right: 0;
+        border: 2px solid var(--mun-compare-team-b);
+        background: oklch(from var(--mun-compare-team-b) l c h / 0.08);
+      }
+    }
+
+    &__vs {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(4 * var(--base-measure));
+      font-weight: 700;
+      color: var(--semantic-color-text-tertiary);
+      letter-spacing: 0.05em;
+      z-index: 1;
+    }
+
+    &__title {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(6 * var(--base-measure)), 3vw, calc(10 * var(--base-measure)));
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--semantic-color-text-primary);
+      line-height: 1.1;
+    }
+
+    &__lead {
+      font-size: calc(4 * var(--base-measure));
+      line-height: 1.65;
+      color: var(--semantic-color-text-secondary);
+      max-width: 55ch;
+    }
+  }
+}

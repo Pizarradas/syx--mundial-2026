@@ -1,0 +1,98 @@
+// ================================================
+// MUNDIAL 2026 — MAIN SCSS ENTRY POINT
+// ================================================
+// Patrón SYX real (setup.scss de cada tema).
+// Todos los @use primero, luego @include directos.
+// NO se usan los wrappers syx-core() / syx-bundle-app()
+// porque son obsoletos y llaman mixins inexistentes.
+// ================================================
+
+// ------------------------------------------------
+// FASE 1 — @use (DEBE ir antes de cualquier CSS)
+// ------------------------------------------------
+
+// SYX: abstracts — mixins, functions, variables, tokens
+@use 'abstracts/index' as *;
+
+// SYX: base — resets-global(), elements-base(), helpers
+@use 'base/index' as *;
+
+// SYX: layout grid — layout-grid()
+@use 'layout/grids/grid' as *;
+
+// SYX: atoms — atom-btn(), atom-pill(), atom-link()…
+@use 'atoms/index' as *;
+
+// SYX: molecules — mol-form-field()…
+@use 'molecules/index' as *;
+
+// SYX: layer order + universal icon tokens
+@use 'themes/_base/universal' as *;
+
+// PROJECT: temas (solo mixins, sin CSS directo)
+@use 'themes/editorial/theme' as editorial;
+@use 'themes/event/theme'     as event-theme;
+@use 'themes/immersive/theme' as immersive;
+
+// PROJECT: tokens directos (CSS en @layer syx.tokens)
+@use 'tokens/tokens-mundial';
+
+// PROJECT: layout extensions (page-wrap, container, section, cards-grid)
+@use 'layout/page-layout';
+@use 'layout/cards-grid';
+
+// PROJECT: organisms (editorial-hero, nav, footer, storytelling…)
+@use 'organisms/index' as organisms;
+
+// PROJECT: utilities (u-*, GSAP helpers)
+@use 'utilities/index' as utils-bundle;
+
+// ------------------------------------------------
+// FASE 2 — @include (emite CSS en orden correcto)
+// ------------------------------------------------
+
+// 2a. Declarar @layer order + tokens de iconos universales
+@include universal-values();
+
+// 2b. Tokens de tema — los 3 temas coexisten en el bundle.
+//     El selector (data-syx-theme) discrimina cuál activa.
+@include editorial.theme-editorial();
+@include event-theme.theme-event();
+@include immersive.theme-immersive();
+
+// 2c. Reset global + elementos HTML base
+//     (resets-global y elements-base en scope vía @use 'base/index')
+@include resets-global();
+@include elements-base();
+
+// 2d. Helpers SYX (en scope vía @use 'base/index')
+@include helper-icons();
+@include helper-fonts();
+@include helper-font-sizes();
+@include helper-dimensions();
+@include helper-spacer();
+@include helper-backgrounds();
+
+// 2e. Layout grid (en scope vía @use 'layout/grids/grid')
+@include layout-grid();
+
+// 2f. SYX Atoms (app subset — en scope vía @use 'atoms/index')
+@include atom-breadcrumb();
+@include atom-btn();
+@include atom-check();
+@include atom-form();
+@include atom-icon();
+@include atom-label();
+@include atom-link();
+@include atom-list();
+@include atom-pagination();
+@include atom-pill();
+@include atom-radio();
+@include atom-switch();
+@include atom-table();
+@include atom-title();
+
+// 2g. SYX Molecules (en scope vía @use 'molecules/index')
+@include mol-form-field();
+@include mol-form-field-set();
+@include mol-label-group();

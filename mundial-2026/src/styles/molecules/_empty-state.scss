@@ -1,0 +1,39 @@
+// ================================================
+// MOLECULE: EMPTY STATE
+// @layer syx.molecules
+// ================================================
+// Estado vacío para listas y resultados de búsqueda.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.molecules {
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--layout-gap-2);
+    @include padding(calc(16 * var(--base-measure)) var(--layout-pad-4));
+    text-align: center;
+
+    &__icon {
+      font-size: calc(12 * var(--base-measure));
+      opacity: 0.3;
+    }
+
+    &__title {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(5 * var(--base-measure));
+      color: var(--semantic-color-text-secondary);
+    }
+
+    &__text {
+      font-size: calc(3.5 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+      max-width: calc(100 * var(--base-measure));
+      line-height: 1.6;
+    }
+  }
+}
