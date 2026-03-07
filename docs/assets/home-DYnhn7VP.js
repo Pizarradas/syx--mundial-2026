@@ -80,22 +80,22 @@ async function init() {
       const teams = await dataProvider.getTeams()
       const top = teams.slice(0, 8)
       teamsContainer.innerHTML = top.map(team => `
-        <a href="team.html?team=${team.code}" class="match-card" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: var(--layout-gap-2); padding: var(--layout-pad-4);">
+        <a href="team.html?team=${team.code}" class="featured-team-card" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: var(--layout-gap-2); padding: var(--layout-pad-3); background-color: var(--semantic-color-bg-primary); border: var(--semantic-border-width) solid var(--semantic-color-border-subtle); border-radius: var(--theme-radius); box-shadow: var(--semantic-shadow-sm); transition: box-shadow 0.2s ease, transform 0.2s ease;">
           <span class="team-grid__flag">${flagHtml(team.code, team.name)}</span>
-          <span style="font-family: var(--semantic-font-family-heading); font-weight: 700; font-size: calc(4 * var(--base-measure));">${team.name}</span>
+          <span style="font-family: var(--semantic-font-family-heading); font-weight: 700; font-size: clamp(calc(3 * var(--base-measure)), 3.5vw, calc(4 * var(--base-measure))); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center;">${team.name}</span>
           <span class="stage-pill stage-pill--groups">Group ${team.group ?? '?'}</span>
-          <div class="data-strip data-strip--compact" style="width: 100%;">
-            <div class="data-strip__item">
-              <span class="data-strip__value">${team.stats.points}</span>
-              <span class="data-strip__label">Pts</span>
+          <div style="display: flex; gap: var(--layout-gap-3); width: 100%; justify-content: center; padding-top: var(--layout-pad-1); border-top: var(--semantic-border-width) solid var(--semantic-color-border-subtle);">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: calc(0.5 * var(--base-measure));">
+              <span style="font-family: var(--semantic-font-family-heading); font-weight: 700; font-size: calc(5 * var(--base-measure)); line-height: 1; color: var(--semantic-color-text-primary);">${team.stats.points}</span>
+              <span style="font-size: calc(2 * var(--base-measure)); letter-spacing: 0.08em; text-transform: uppercase; color: var(--semantic-color-text-tertiary);">Pts</span>
             </div>
-            <div class="data-strip__item">
-              <span class="data-strip__value">${team.stats.won}</span>
-              <span class="data-strip__label">W</span>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: calc(0.5 * var(--base-measure));">
+              <span style="font-family: var(--semantic-font-family-heading); font-weight: 700; font-size: calc(5 * var(--base-measure)); line-height: 1; color: var(--semantic-color-text-primary);">${team.stats.won}</span>
+              <span style="font-size: calc(2 * var(--base-measure)); letter-spacing: 0.08em; text-transform: uppercase; color: var(--semantic-color-text-tertiary);">W</span>
             </div>
-            <div class="data-strip__item">
-              <span class="data-strip__value">${team.stats.goalDifference >= 0 ? '+' : ''}${team.stats.goalDifference}</span>
-              <span class="data-strip__label">GD</span>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: calc(0.5 * var(--base-measure));">
+              <span style="font-family: var(--semantic-font-family-heading); font-weight: 700; font-size: calc(5 * var(--base-measure)); line-height: 1; color: var(--semantic-color-text-primary);">${team.stats.goalDifference >= 0 ? '+' : ''}${team.stats.goalDifference}</span>
+              <span style="font-size: calc(2 * var(--base-measure)); letter-spacing: 0.08em; text-transform: uppercase; color: var(--semantic-color-text-tertiary);">GD</span>
             </div>
           </div>
         </a>

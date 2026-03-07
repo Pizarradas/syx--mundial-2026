@@ -1,4 +1,4 @@
-import{a as l}from"./football-data-Dgy_lIwb.js";const n=`<svg class="match-card__tbd-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+import{a as l}from"./football-data-Cf8vuGsb.js";const n=`<svg class="match-card__tbd-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
   <circle cx="12" cy="12" r="10"/>
   <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4"/>
   <circle cx="12" cy="18" r="0.5" fill="currentColor"/>
