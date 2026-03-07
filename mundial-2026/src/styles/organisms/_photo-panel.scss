@@ -72,6 +72,7 @@
       max-width: var(--layout-max-width);
       margin-inline: auto;
       @include padding(calc(24 * var(--base-measure)) var(--layout-pad-5));
+      overflow: hidden;
     }
 
     &__eyebrow {
@@ -159,8 +160,8 @@
       .photo-panel__content::after {
         content: 'SYX';
         position: absolute;
-        right: -0.08em;
-        bottom: -0.2em;
+        right: 0;
+        bottom: 0;
         font-family: var(--semantic-font-family-heading);
         font-weight: 900;
         font-size: clamp(180px, 26vw, 360px);

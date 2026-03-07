@@ -7,6 +7,7 @@ export default defineConfig({
   // './' → rutas relativas en los HTML generados (compatibilidad GitHub Pages)
   base: './',
   build: {
+    // '../docs' → relativo al root del proyecto (funciona en OneDrive y GITHUBS)
     outDir: '../docs',
     emptyOutDir: true,
     // Umbral de aviso de chunk: 600 KB (Vite por defecto es 500)

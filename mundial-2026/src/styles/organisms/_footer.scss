@@ -52,8 +52,8 @@
         width: 32px;
         height: 32px;
         flex-shrink: 0;
-        -webkit-mask: url('/icons/wc-logo.svg') center / contain no-repeat;
-        mask: url('/icons/wc-logo.svg') center / contain no-repeat;
+        -webkit-mask: url('../icons/wc-logo.svg') center / contain no-repeat;
+        mask: url('../icons/wc-logo.svg') center / contain no-repeat;
         // En el footer ya arranca con el color secundario (dorado)
         background-color: oklch(from var(--semantic-color-secondary) l c h / 0.65);
         animation: logo-float-footer 4s ease-in-out infinite;

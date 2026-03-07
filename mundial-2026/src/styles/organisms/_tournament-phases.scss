@@ -82,7 +82,7 @@
     &__inner {
       position: relative;
       z-index: 2;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
@@ -110,7 +110,7 @@
       @include breakpoint(mobile-only) {
         // Mobile: altura auto, los steps se apilan en flujo normal
         min-height: auto;
-        overflow: visible;
+        overflow: hidden;
       }
     }
 

@@ -16,20 +16,34 @@
     left: 0;
     right: 0;
     z-index: 100;
-    background-color: oklch(from var(--semantic-color-bg-primary) l c h / 0.85);
-    backdrop-filter: blur(16px) saturate(1.4);
+    // backdrop-filter en ::before, NO en el elemento:
+    // si estuviera aquí crearía un containing-block para hijos position:fixed
+    // y el menú mobile quedaría confinado al alto del nav bar.
     border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
     transition:
-      background-color 0.6s ease,
       border-color 0.5s ease,
-      box-shadow 0.3s ease,
-      color 0.4s ease;
+      box-shadow 0.3s ease;
+
+    // Fondo + frosted-glass sobre el ancho completo del nav
+    // usando ::before para NO crear un containing-block
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: oklch(from var(--semantic-color-bg-primary) l c h / 0.85);
+      backdrop-filter: blur(16px) saturate(1.4);
+      transition: background-color 0.6s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
 
     &.is-scrolled {
       box-shadow: var(--semantic-shadow-sm);
     }
 
     &__inner {
+      position: relative;
+      z-index: 1; // por encima del ::before
       max-width: var(--layout-max-width);
       margin: 0 auto;
       @include padding(0 var(--layout-pad-4));
@@ -59,8 +73,8 @@
         height: 26px;
         flex-shrink: 0;
         // mask-image permite usar background-color como color del icono
-        -webkit-mask: url('/icons/wc-logo.svg') center / contain no-repeat;
-        mask: url('/icons/wc-logo.svg') center / contain no-repeat;
+        -webkit-mask: url('../icons/wc-logo.svg') center / contain no-repeat;
+        mask: url('../icons/wc-logo.svg') center / contain no-repeat;
         background-color: oklch(0 0 0 / 0.68); // oscuro por defecto
         animation: logo-float 3.6s ease-in-out infinite;
         transform-origin: bottom center;
@@ -157,6 +171,11 @@
       min-height: 44px;
       align-items: center;
       justify-content: center;
+      // Empujar siempre al extremo derecho
+      margin-left: auto;
+      // Por encima del mobile menu para seguir siendo clicable
+      position: relative;
+      z-index: 201;
 
       @include max-screen(64em) {
         display: flex;
@@ -168,36 +187,141 @@
         height: 2px;
         background-color: var(--semantic-color-text-primary);
         border-radius: 2px;
-        @include transition(transform, opacity);
+        transform-origin: center;
+        @include transition(transform, opacity, background-color);
+      }
+
+      // Animación hamburger → X cuando el menú está abierto
+      &[aria-expanded="true"] {
+        span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
       }
     }
 
     &__mobile {
+      // position:fixed + top/left/width/height en lugar de inset
+      // para evitar cualquier conflicto con containing-blocks
       display: none;
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100dvh;   // dvh: respeta la barra de navegación del navegador
       background-color: var(--semantic-color-bg-primary);
-      z-index: 99;
-      @include padding(calc(20 * var(--base-measure)) var(--layout-pad-4) var(--layout-pad-4));
+      // z-index por encima del nav (100) pero el hamburger estará en 201
+      z-index: 200;
       flex-direction: column;
-      gap: var(--layout-gap-2);
+      justify-content: center;
+      @include padding(
+        calc(18 * var(--base-measure))
+        var(--layout-pad-5)
+        var(--layout-pad-5)
+      );
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
 
       &.is-open {
         display: flex;
       }
 
-      a {
+      // Eyebrow "Menú" en la parte superior
+      &::before {
+        content: 'Menú';
         display: block;
-        @include padding(var(--layout-pad-3) 0);
+        position: absolute;
+        top: calc(4.5 * var(--base-measure));
+        left: var(--layout-pad-5);
+        font-size: calc(2.5 * var(--base-measure));
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--semantic-color-text-tertiary);
+        font-family: var(--semantic-font-family-primary);
+      }
+
+      // Lista de links
+      a {
+        display: flex;
+        align-items: baseline;
+        gap: var(--layout-gap-2);
+        @include padding(calc(3.5 * var(--base-measure)) 0);
         font-family: var(--semantic-font-family-heading);
-        font-size: calc(8 * var(--base-measure));
+        font-size: clamp(calc(7 * var(--base-measure)), 11vw, calc(11 * var(--base-measure)));
         font-weight: 700;
+        line-height: 1;
         color: var(--semantic-color-text-primary);
         text-decoration: none;
         border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
-        @include transition(color);
+        @include transition(color, padding-left);
 
-        &:hover { color: var(--semantic-color-primary); }
+        // Numeración visual automática via counter
+        counter-increment: mobile-nav;
+        &::before {
+          content: counter(mobile-nav, decimal-leading-zero);
+          font-size: calc(2.5 * var(--base-measure));
+          font-family: var(--semantic-font-family-primary);
+          font-weight: 400;
+          color: var(--semantic-color-text-tertiary);
+          letter-spacing: 0.04em;
+          align-self: center;
+          min-width: calc(6 * var(--base-measure));
+          flex-shrink: 0;
+        }
+
+        &:hover,
+        &.is-active {
+          color: var(--semantic-color-primary);
+          padding-left: var(--layout-pad-2);
+        }
+
+        &.is-active::before {
+          color: var(--semantic-color-primary);
+        }
+      }
+    }
+
+    // Reset counter en el contenedor del menú mobile
+    &__mobile {
+      counter-reset: mobile-nav;
+    }
+
+    // Botón de cierre dentro del menú mobile
+    &__close {
+      position: absolute;
+      top: calc(3.5 * var(--base-measure));
+      right: var(--layout-pad-4);
+      // Touch target 44×44px
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+      border-radius: 50%;
+      cursor: pointer;
+      @include transition(background-color, border-color, transform);
+
+      &:hover {
+        background-color: var(--semantic-color-bg-secondary);
+        border-color: var(--semantic-color-border-default);
+        transform: scale(1.08);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--semantic-color-primary);
+        outline-offset: 2px;
+      }
+
+      span {
+        position: absolute;
+        width: calc(5 * var(--base-measure));
+        height: 2px;
+        background-color: var(--semantic-color-text-primary);
+        border-radius: 2px;
+
+        &:nth-child(1) { transform: rotate(45deg); }
+        &:nth-child(2) { transform: rotate(-45deg); }
       }
     }
   }

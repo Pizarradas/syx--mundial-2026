@@ -27,7 +27,7 @@ const COUNTRY_ISO = { usa: 'us', canada: 'ca', mexico: 'mx' }
 function countryFlagImg(country, label) {
   const iso = COUNTRY_ISO[country]
   if (!iso) return ''
-  return `<img src="/flags/${iso}.svg" class="flag-svg" alt="${label} flag" loading="lazy" width="32" height="22">`
+  return `<img src="${import.meta.env.BASE_URL}flags/${iso}.svg" class="flag-svg" alt="${label} flag" loading="lazy" width="32" height="22">`
 }
 
 function buildPanel(venue) {

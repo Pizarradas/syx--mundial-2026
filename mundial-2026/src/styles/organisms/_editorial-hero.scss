@@ -13,7 +13,7 @@
 
   .editorial-hero {
     position: relative;
-    height: 100vh;
+    height: 100dvh;
     min-height: 600px;
     display: flex;
     flex-direction: column;
@@ -154,6 +154,16 @@
       opacity: 0;
       will-change: transform, opacity;
 
+      // Mobile: reducir font-size para evitar overflow horizontal.
+      // El clamp preferido (12vw) en 390px = 46px, inferior al min (96px),
+      // por lo que sin este override el texto siempre sería 96px en mobile.
+      // Con will-change: auto se desactiva el compositing separado en iOS,
+      // lo que garantiza que overflow:hidden del padre funcione correctamente.
+      @include breakpoint(mobile-only) {
+        font-size: clamp(calc(6 * var(--base-measure)), 13vw, calc(18 * var(--base-measure)));
+        will-change: auto;
+      }
+
       // "Greatest" — italic accent: padding para los ascendentes de la serif
       &--accent {
         color: var(--scroll-accent);
@@ -164,6 +174,11 @@
         // Perspectiva para el flip 3D char a char de GSAP
         perspective: 800px;
         transform-style: preserve-3d;
+
+        // Mobile: ajuste proporcional junto con __line base
+        @include breakpoint(mobile-only) {
+          font-size: clamp(calc(5.5 * var(--base-measure)), 11vw, calc(16 * var(--base-measure)));
+        }
       }
 
       // "World's" — stroke outline que se rellena con GSAP
@@ -256,7 +271,9 @@
 
       @include breakpoint(mobile-only) {
         @include padding(var(--layout-pad-2) var(--layout-pad-3));
-        gap: var(--layout-gap-2);
+        gap: var(--layout-gap-1);
+        flex-wrap: wrap;
+        justify-content: center;
       }
     }
 

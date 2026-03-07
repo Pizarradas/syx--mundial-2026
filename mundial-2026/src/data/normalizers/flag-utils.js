@@ -48,7 +48,7 @@ const FIFA_TO_ISO = {
 export function flagUrl(code) {
   if (!code || code === '???') return null
   const iso = FIFA_TO_ISO[code.toUpperCase()]
-  return iso ? `/flags/${iso}.svg` : null
+  return iso ? `${import.meta.env.BASE_URL}flags/${iso}.svg` : null
 }
 
 /**
