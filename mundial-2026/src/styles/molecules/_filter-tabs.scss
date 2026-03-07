@@ -1,0 +1,39 @@
+// ================================================
+// MOLECULE: FILTER TABS
+// @layer syx.molecules
+// ================================================
+// Tabs de filtro interactivos para listas de contenido.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.molecules {
+
+  .filter-tabs {
+    display: flex;
+    gap: var(--layout-gap-1);
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    &__item button {
+      padding: var(--layout-pad-2) var(--layout-pad-3);
+      background: none;
+      border: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+      border-radius: var(--theme-radius);
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(3 * var(--base-measure));
+      color: var(--semantic-color-text-secondary);
+      cursor: pointer;
+      @include transition(background-color, border-color, color);
+
+      &:hover,
+      &.is-active {
+        background-color: var(--semantic-color-primary);
+        border-color: var(--semantic-color-primary);
+        color: var(--semantic-color-text-inverse);
+      }
+    }
+  }
+}

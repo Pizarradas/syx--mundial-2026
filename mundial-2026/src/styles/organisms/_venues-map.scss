@@ -1,0 +1,676 @@
+// ================================================
+// ORGANISM: VENUES MAP
+// @layer syx.organisms
+// ================================================
+// Mapa interactivo Leaflet con panel lateral de sedes.
+// Marcadores SVG personalizados por país (mascota palette).
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  // ── Hero strip de la página ────────────────────────────────────────
+  .venues-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.08 0.025 260) 0%,
+      oklch(0.12 0.018 240) 100%
+    );
+    @include padding(calc(18 * var(--base-measure)) var(--layout-pad-5) calc(10 * var(--base-measure)));
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid oklch(1 0 0 / 0.06);
+
+    &::after {
+      content: '';
+      @include absolute(0, 0, 0, 0);
+      pointer-events: none;
+      opacity: 0.018;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    &__inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--layout-max-width);
+      margin-inline: auto;
+    }
+
+    &__overline {
+      display: block;
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--scroll-accent);
+      margin-bottom: var(--layout-gap-2);
+    }
+
+    &__title {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(10 * var(--base-measure)), 6vw, calc(22 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: oklch(1 0 0);
+      margin-bottom: var(--layout-gap-3);
+    }
+
+    &__lead {
+      font-size: clamp(calc(4 * var(--base-measure)), 1.2vw, calc(5 * var(--base-measure)));
+      line-height: 1.6;
+      color: oklch(1 0 0 / 0.65);
+      max-width: 62ch;
+      margin-bottom: var(--layout-gap-5);
+    }
+
+    &__stats {
+      display: flex;
+      gap: var(--layout-gap-4);
+      flex-wrap: wrap;
+    }
+
+    &__stat {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--base-measure) * 0.5);
+
+      &-value {
+        font-family: var(--semantic-font-family-heading);
+        font-size: clamp(calc(8 * var(--base-measure)), 3.5vw, calc(12 * var(--base-measure)));
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: oklch(1 0 0);
+      }
+
+      &-label {
+        font-family: var(--semantic-font-family-primary-bold);
+        font-size: calc(2.2 * var(--base-measure));
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: oklch(1 0 0 / 0.40);
+      }
+    }
+  }
+
+  // ── Filtros de país ────────────────────────────────────────────────
+  .venues-filters {
+    background: oklch(0.10 0.018 260 / 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid oklch(1 0 0 / 0.07);
+    @include padding(var(--layout-pad-3) var(--layout-pad-5));
+    display: flex;
+    align-items: center;
+    gap: var(--layout-gap-2);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 60px;       // por debajo del site-nav
+    z-index: 40;
+
+    &__label {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.35);
+      margin-right: var(--layout-gap-1);
+    }
+
+    &__btn {
+      @include padding(calc(2 * var(--base-measure)) calc(5 * var(--base-measure)));
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid oklch(1 0 0 / 0.15);
+      border-radius: calc(2 * var(--base-measure));
+      background: transparent;
+      color: oklch(1 0 0 / 0.55);
+      cursor: pointer;
+      @include transition(background-color, color, border-color);
+
+      &:hover {
+        border-color: oklch(1 0 0 / 0.35);
+        color: oklch(1 0 0 / 0.9);
+        background: oklch(1 0 0 / 0.05);
+      }
+
+      &.is-active {
+        background: var(--scroll-accent);
+        border-color: var(--scroll-accent);
+        color: oklch(0.12 0.01 260);
+        font-weight: 700;
+      }
+
+      &--usa.is-active      { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+      &--canada.is-active   { background: #c0392b; border-color: #c0392b; color: #fff; }
+      &--mexico.is-active   { background: #b45309; border-color: #b45309; color: #fff; }
+    }
+  }
+
+  // ── Contenedor principal: mapa + panel lateral ─────────────────────
+  .venues-layout {
+    position: relative;
+    // El mapa tiene altura fija vía inline style en el HTML + ajuste JS.
+    // overflow:clip preserva bordes redondeados sin clipar el tooltip.
+    overflow: clip;
+  }
+
+  // ── Mapa Leaflet ───────────────────────────────────────────────────
+  // La altura real la fija initVenuesMap() vía JS antes de L.map().
+  .venues-map {
+    width: 100%;
+    display: block;
+    background: #1a1a2e; // fallback mientras carga el tile
+
+    // Estilos de los popups (Leaflet override)
+    .leaflet-popup-content-wrapper {
+      background: oklch(0.12 0.018 260 / 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid oklch(1 0 0 / 0.12);
+      border-radius: calc(2 * var(--base-measure));
+      box-shadow: 0 12px 40px oklch(0 0 0 / 0.6);
+      padding: 0;
+      color: oklch(1 0 0);
+    }
+
+    .leaflet-popup-content {
+      margin: 0;
+      font-family: var(--semantic-font-family-primary);
+    }
+
+    .leaflet-popup-tip-container { display: none; }
+
+    .leaflet-control-zoom {
+      border: 1px solid oklch(1 0 0 / 0.12) !important;
+      border-radius: calc(2 * var(--base-measure)) !important;
+      overflow: hidden;
+
+      a {
+        background: oklch(0.12 0.018 260 / 0.92) !important;
+        backdrop-filter: blur(8px);
+        color: oklch(1 0 0 / 0.7) !important;
+        border-color: oklch(1 0 0 / 0.1) !important;
+
+        &:hover {
+          background: oklch(0.18 0.018 260 / 0.95) !important;
+          color: oklch(1 0 0) !important;
+        }
+      }
+    }
+
+    .leaflet-control-attribution {
+      background: oklch(0.06 0.01 260 / 0.85) !important;
+      color: oklch(1 0 0 / 0.35) !important;
+      font-size: 9px !important;
+      backdrop-filter: blur(4px);
+
+      a { color: oklch(1 0 0 / 0.55) !important; }
+    }
+  }
+
+  // ── Tooltip de hover sobre el marcador ────────────────────────────
+  .venue-tooltip-wrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+
+    &::before { display: none !important; }
+  }
+
+  .venue-tooltip {
+    background: oklch(0.10 0.020 260 / 0.96);
+    backdrop-filter: blur(14px);
+    border: 1px solid oklch(1 0 0 / 0.13);
+    border-radius: calc(2 * var(--base-measure));
+    color: oklch(1 0 0);
+    font-family: var(--semantic-font-family-primary);
+    padding: calc(3.5 * var(--base-measure)) calc(4.5 * var(--base-measure));
+    box-shadow: 0 8px 28px oklch(0 0 0 / 0.55);
+    min-width: 180px;
+
+    .vtt-badge {
+      display: inline-block;
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2 * var(--base-measure));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: calc(0.8 * var(--base-measure)) calc(2.5 * var(--base-measure));
+      border-radius: calc(50 * var(--base-measure));
+      margin-bottom: calc(2 * var(--base-measure));
+
+      &--final   { background: oklch(0.75 0.18 88); color: oklch(0.12 0.01 260); }
+      &--opening { background: oklch(0.62 0.22 32); color: #fff; }
+    }
+
+    .vtt-name {
+      display: block;
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(4 * var(--base-measure));
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: oklch(1 0 0);
+      margin-bottom: calc(var(--base-measure) * 0.6);
+    }
+
+    .vtt-city {
+      display: block;
+      font-size: calc(2.8 * var(--base-measure));
+      color: oklch(1 0 0 / 0.45);
+      margin-bottom: calc(2.5 * var(--base-measure));
+    }
+
+    .vtt-stats {
+      display: flex;
+      gap: calc(3 * var(--base-measure));
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      color: oklch(1 0 0 / 0.55);
+      border-top: 1px solid oklch(1 0 0 / 0.09);
+      padding-top: calc(2.5 * var(--base-measure));
+      flex-wrap: wrap;
+    }
+  }
+
+  // ── Marcadores circleMarker (path SVG en el overlay pane) ─────────
+  // Leaflet asigna .vpin y .vpin--* a los elementos <path> del SVG.
+  // cursor: pointer para toda el área del overlay SVG
+  .leaflet-overlay-pane svg {
+    overflow: visible;  // permite que el glow no quede recortado
+  }
+
+  .vpin {
+    cursor: pointer !important;
+    transition: r 150ms ease, opacity 150ms ease;
+  }
+
+  // Pulso suave para la sede de la Final (MetLife)
+  .vpin--final {
+    animation: circle-pulse-final 2.2s ease-in-out infinite;
+  }
+
+  // Pulso suave para el partido inaugural (Azteca)
+  .vpin--opening {
+    animation: circle-pulse-opening 2.8s ease-in-out infinite;
+  }
+
+  @keyframes circle-pulse-final {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(255,215,60,0.5)); }
+    50%       { filter: drop-shadow(0 0 14px rgba(255,215,60,0.95)); }
+  }
+
+  @keyframes circle-pulse-opening {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(255,140,0,0.45)); }
+    50%       { filter: drop-shadow(0 0 12px rgba(255,140,0,0.9)); }
+  }
+
+  // ── Panel lateral de detalle ───────────────────────────────────────
+  .venue-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    // height igual al mapa (que tiene inline style) — usamos 100%
+    // del contenedor relativo (.venues-layout)
+    height: 100%;
+    width: clamp(300px, 34vw, 440px);
+    background: oklch(0.09 0.018 258 / 0.97);
+    backdrop-filter: blur(24px);
+    border-left: 1px solid oklch(1 0 0 / 0.08);
+    overflow-y: auto;
+    z-index: 50;
+    transform: translateX(100%);
+    @include transition(transform);
+    transition-duration: 380ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    overscroll-behavior: contain;
+
+    &.is-open {
+      transform: translateX(0);
+      box-shadow: -20px 0 60px oklch(0 0 0 / 0.5);
+    }
+
+    &__close {
+      position: absolute;
+      top: calc(5 * var(--base-measure));
+      right: calc(5 * var(--base-measure));
+      width: calc(9 * var(--base-measure));
+      height: calc(9 * var(--base-measure));
+      border-radius: 50%;
+      background: oklch(1 0 0 / 0.07);
+      border: 1px solid oklch(1 0 0 / 0.12);
+      color: oklch(1 0 0 / 0.6);
+      font-size: calc(4.5 * var(--base-measure));
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      @include transition(background-color, color);
+
+      &:hover {
+        background: oklch(1 0 0 / 0.14);
+        color: oklch(1 0 0);
+      }
+    }
+  }
+
+  // ── Panel lateral — estructura completa ───────────────────────────
+
+  .venue-panel__header {
+    position: relative;
+    @include padding(calc(14 * var(--base-measure)) calc(8 * var(--base-measure)) calc(7 * var(--base-measure)));
+    border-bottom: 1px solid oklch(1 0 0 / 0.07);
+    overflow: hidden;
+
+    &-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        color-mix(in oklch, var(--pin-color, #1d4ed8) 25%, transparent) 0%,
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+
+    & > * { position: relative; z-index: 1; }
+  }
+
+  .venue-panel__country-badge {
+    display: flex;
+    align-items: center;
+    gap: calc(2.5 * var(--base-measure));
+    margin-bottom: calc(3 * var(--base-measure));
+  }
+
+  .venue-panel__country-flag {
+    font-size: calc(8 * var(--base-measure));
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+  }
+
+  .venue-panel__country-label {
+    font-family: var(--semantic-font-family-primary-bold);
+    font-size: calc(2.5 * var(--base-measure));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: oklch(1 0 0 / 0.40);
+  }
+
+  .venue-panel__name {
+    font-family: var(--semantic-font-family-heading);
+    font-size: clamp(calc(6.5 * var(--base-measure)), 2.8vw, calc(9 * var(--base-measure)));
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: oklch(1 0 0);
+    margin: 0 0 calc(var(--base-measure) * 2);
+  }
+
+  .venue-panel__location {
+    display: flex;
+    align-items: center;
+    gap: calc(1.5 * var(--base-measure));
+    font-family: var(--semantic-font-family-primary-bold);
+    font-size: calc(2.8 * var(--base-measure));
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(1 0 0 / 0.42);
+
+    svg {
+      width: calc(3.5 * var(--base-measure));
+      height: calc(3.5 * var(--base-measure));
+      fill: currentColor;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+  }
+
+  .venue-panel__body {
+    @include padding(calc(6 * var(--base-measure)) calc(7 * var(--base-measure)) calc(14 * var(--base-measure)));
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap-4);
+  }
+
+  .venue-panel__highlight {
+    @include padding(calc(3.5 * var(--base-measure)) calc(5 * var(--base-measure)));
+    background: color-mix(in oklch, var(--pin-color, #b45309) 18%, transparent);
+    border: 1px solid color-mix(in oklch, var(--pin-color, #b45309) 40%, transparent);
+    border-radius: calc(2 * var(--base-measure));
+    font-family: var(--semantic-font-family-primary-bold);
+    font-size: calc(2.8 * var(--base-measure));
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(1 0 0 / 0.88);
+    display: flex;
+    align-items: center;
+    gap: var(--layout-gap-2);
+  }
+
+  .venue-panel__highlight-icon {
+    color: var(--scroll-accent);
+    font-size: calc(3.5 * var(--base-measure));
+  }
+
+  .venue-panel__description {
+    font-size: calc(3.8 * var(--base-measure));
+    line-height: 1.68;
+    color: oklch(1 0 0 / 0.68);
+  }
+
+  // Stats grid — 4 columnas (capacidad, partidos, altitud, inaugurado)
+  .venue-panel__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: oklch(1 0 0 / 0.07);
+    border-radius: calc(2.5 * var(--base-measure));
+    overflow: hidden;
+  }
+
+  .venue-panel__stat {
+    background: oklch(0.11 0.015 260);
+    @include padding(calc(4 * var(--base-measure)) calc(3 * var(--base-measure)));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: calc(var(--base-measure) * 0.7);
+
+    &-value {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(5 * var(--base-measure)), 1.8vw, calc(7 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: oklch(1 0 0);
+    }
+
+    &-label {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2 * var(--base-measure));
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.36);
+    }
+  }
+
+  // Metadatos (roof, surface, team, architect, airport)
+  .venue-panel__meta {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2.5 * var(--base-measure));
+    padding-top: calc(var(--base-measure) * 0.5);
+    border-top: 1px solid oklch(1 0 0 / 0.07);
+  }
+
+  .venue-panel__meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(2.5 * var(--base-measure));
+    font-size: calc(3.4 * var(--base-measure));
+    line-height: 1.5;
+    color: oklch(1 0 0 / 0.58);
+
+    svg {
+      width: calc(3.8 * var(--base-measure));
+      height: calc(3.8 * var(--base-measure));
+      fill: currentColor;
+      flex-shrink: 0;
+      margin-top: 0.1em;
+      opacity: 0.55;
+    }
+  }
+
+  .venue-panel__phases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--base-measure));
+  }
+
+  .venue-panel__phase-tag {
+    @include padding(calc(1.5 * var(--base-measure)) calc(3.5 * var(--base-measure)));
+    font-family: var(--semantic-font-family-primary-bold);
+    font-size: calc(2.2 * var(--base-measure));
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: oklch(1 0 0 / 0.07);
+    border: 1px solid oklch(1 0 0 / 0.12);
+    border-radius: calc(50 * var(--base-measure));
+    color: oklch(1 0 0 / 0.6);
+  }
+
+  // Eventos históricos
+  .venue-panel__events {
+    border-top: 1px solid oklch(1 0 0 / 0.07);
+    padding-top: var(--layout-gap-3);
+
+    &-title {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.35);
+      margin-bottom: var(--layout-gap-2);
+    }
+
+    &-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: calc(2.5 * var(--base-measure));
+    }
+  }
+
+  .venue-panel__event-item {
+    display: flex;
+    align-items: baseline;
+    gap: calc(2.5 * var(--base-measure));
+    font-size: calc(3.4 * var(--base-measure));
+    line-height: 1.5;
+    color: oklch(1 0 0 / 0.60);
+  }
+
+  .venue-panel__event-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.42em;
+    opacity: 0.85;
+  }
+
+  // Dato curioso
+  .venue-panel__fun-fact {
+    @include padding(calc(4.5 * var(--base-measure)) calc(5 * var(--base-measure)));
+    background: color-mix(in oklch, var(--pin-color, #1d4ed8) 12%, transparent);
+    border-left: 3px solid color-mix(in oklch, var(--pin-color, #1d4ed8) 70%, transparent);
+    border-radius: 0 calc(2 * var(--base-measure)) calc(2 * var(--base-measure)) 0;
+    display: flex;
+    gap: calc(3 * var(--base-measure));
+    align-items: flex-start;
+
+    &-icon {
+      font-size: calc(5 * var(--base-measure));
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    p {
+      font-size: calc(3.6 * var(--base-measure));
+      line-height: 1.6;
+      color: oklch(1 0 0 / 0.72);
+      margin: 0;
+    }
+  }
+
+  // Botón Google Maps
+  .venue-panel__maps-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(2.5 * var(--base-measure));
+    @include padding(calc(4 * var(--base-measure)) calc(6 * var(--base-measure)));
+    border: 1px solid oklch(1 0 0 / 0.22);
+    border-radius: calc(2 * var(--base-measure));
+    font-family: var(--semantic-font-family-primary-bold);
+    font-size: calc(3 * var(--base-measure));
+    letter-spacing: 0.05em;
+    color: oklch(1 0 0 / 0.72);
+    text-decoration: none;
+    background: oklch(1 0 0 / 0.04);
+    @include transition(background-color, border-color, color);
+    width: 100%;
+
+    svg {
+      width: calc(3.5 * var(--base-measure));
+      height: calc(3.5 * var(--base-measure));
+      fill: currentColor;
+    }
+
+    &:hover {
+      background: oklch(1 0 0 / 0.09);
+      border-color: oklch(1 0 0 / 0.38);
+      color: oklch(1 0 0 / 0.92);
+    }
+  }
+
+  // ── Leyenda del mapa ───────────────────────────────────────────────
+  .venues-legend {
+    display: flex;
+    gap: var(--layout-gap-4);
+    flex-wrap: wrap;
+    margin-top: var(--layout-gap-3);
+
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: calc(2 * var(--base-measure));
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.55);
+    }
+
+    &__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+
+      &--usa    { background: #1d4ed8; box-shadow: 0 0 6px #3b82f6; }
+      &--canada { background: #c0392b; box-shadow: 0 0 6px #ef4444; }
+      &--mexico { background: #b45309; box-shadow: 0 0 6px #f59e0b; }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+// ================================================
+// ORGANISM: HOST NATIONS
+// @layer syx.organisms
+// ================================================
+// Sección especial USA / Canada / México.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .host-nations {
+    position: relative;
+    overflow: hidden;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background-color: var(--semantic-color-bg-inverse);
+
+    &__bg-video {
+      position: absolute;
+      top: -10%;
+      left: 0;
+      width: 100%;
+      height: 120%;
+      object-fit: cover;
+      object-position: center 30%;
+      will-change: transform;
+      opacity: 0.50;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    &__overlay {
+      @include absolute(0, 0, 0, 0);
+      z-index: 2;
+      background: radial-gradient(
+        ellipse at center,
+        transparent 20%,
+        var(--semantic-color-bg-inverse) 75%
+      );
+    }
+
+    &__content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: var(--layout-max-width);
+      margin-inline: auto;
+      @include padding(calc(16 * var(--base-measure)) var(--layout-pad-5));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--layout-gap-4);
+
+      @include breakpoint(mobile-only) {
+        @include padding(calc(10 * var(--base-measure)) var(--layout-pad-3));
+        gap: var(--layout-gap-3);
+      }
+    }
+
+    &__eyebrow {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--semantic-color-secondary);
+    }
+
+    &__heading {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(10 * var(--base-measure)), 6vw, calc(20 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--semantic-color-text-inverse);
+    }
+
+    &__flags {
+      display: flex;
+      gap: var(--layout-gap-5);
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      @include breakpoint(mobile-only) {
+        gap: var(--layout-gap-3);
+      }
+    }
+
+    &__flag-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--layout-gap-2);
+    }
+
+    &__flag-img {
+      width: clamp(calc(12 * var(--base-measure)), 6vw, calc(18 * var(--base-measure)));
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: calc(var(--base-measure));
+      box-shadow:
+        0 8px 24px oklch(0 0 0 / 0.5),
+        0 0 0 1px oklch(1 0 0 / 0.12);
+      filter: saturate(1.1);
+    }
+
+    &__flag-name {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.5);
+    }
+
+    &__venues-count {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(6 * var(--base-measure));
+      font-weight: 700;
+      color: var(--semantic-color-secondary);
+      line-height: 1;
+    }
+
+    &__lead {
+      max-width: 60ch;
+      font-size: calc(4 * var(--base-measure));
+      line-height: 1.7;
+      color: oklch(1 0 0 / 0.6);
+    }
+
+    &__cta {
+      display: flex;
+      gap: var(--layout-gap-2);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    // Botones sobre fondo oscuro/vídeo — mismo patrón que editorial-hero
+    .btn--filled {
+      background-color: var(--scroll-accent);
+      border-color: var(--scroll-accent);
+      color: oklch(0.12 0.01 260);
+
+      &:hover {
+        background-color: oklch(from var(--scroll-accent) calc(l * 1.12) c h);
+        border-color:     oklch(from var(--scroll-accent) calc(l * 1.12) c h);
+        color: oklch(0.08 0.01 260);
+      }
+    }
+
+    .btn--secondary {
+      border-color: oklch(1 0 0 / 0.35);
+      color: oklch(1 0 0 / 0.80);
+      background: transparent;
+
+      &:hover {
+        border-color: oklch(1 0 0 / 0.6);
+        color: oklch(1 0 0);
+        background: oklch(1 0 0 / 0.08);
+      }
+    }
+  }
+}

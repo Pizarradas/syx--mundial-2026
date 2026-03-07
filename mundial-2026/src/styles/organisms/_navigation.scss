@@ -1,0 +1,262 @@
+// ================================================
+// ORGANISM: NAVIGATION
+// @layer syx.organisms
+// ================================================
+// Header global del proyecto.
+// Incluye: logo, nav links, theme switcher, dark toggle.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: oklch(from var(--semantic-color-bg-primary) l c h / 0.85);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+    transition:
+      background-color 0.6s ease,
+      border-color 0.5s ease,
+      box-shadow 0.3s ease,
+      color 0.4s ease;
+
+    &.is-scrolled {
+      box-shadow: var(--semantic-shadow-sm);
+    }
+
+    &__inner {
+      max-width: var(--layout-max-width);
+      margin: 0 auto;
+      @include padding(0 var(--layout-pad-4));
+      height: calc(16 * var(--base-measure));
+      display: flex;
+      align-items: center;
+      gap: var(--layout-gap-3);
+    }
+
+    &__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--layout-gap-2);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    &__logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      .logo-icon {
+        display: block;
+        width: 26px;
+        height: 26px;
+        flex-shrink: 0;
+        // mask-image permite usar background-color como color del icono
+        -webkit-mask: url('/icons/wc-logo.svg') center / contain no-repeat;
+        mask: url('/icons/wc-logo.svg') center / contain no-repeat;
+        background-color: oklch(0 0 0 / 0.68); // oscuro por defecto
+        animation: logo-float 3.6s ease-in-out infinite;
+        transform-origin: bottom center;
+        will-change: transform, background-color;
+        transition: background-color 0.3s ease;
+      }
+    }
+
+    // Hover: color exactamente --semantic-color-secondary + movimiento con rebote
+    &__logo:hover .logo-icon {
+      animation: none;
+      background-color: var(--semantic-color-secondary);
+      transform: translateY(-6px) rotate(-8deg) scale(1.16);
+      transition: background-color 0.25s ease,
+                  transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &__logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    &__logo-title {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(3.5 * var(--base-measure));
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--semantic-color-text-primary);
+    }
+
+    &__logo-sub {
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--semantic-color-secondary);
+    }
+
+    &__links {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: var(--layout-gap-1);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @include max-screen(64em) {
+        display: none;
+      }
+    }
+
+    &__link {
+      a {
+        display: block;
+        @include padding(calc(2 * var(--base-measure)) calc(3 * var(--base-measure)));
+        font-size: calc(3 * var(--base-measure));
+        font-family: var(--semantic-font-family-primary-bold);
+        color: var(--semantic-color-text-secondary);
+        text-decoration: none;
+        border-radius: var(--theme-radius);
+        @include transition(color, background-color);
+
+        &:hover,
+        &.is-active {
+          color: var(--semantic-color-primary);
+          background-color: var(--semantic-color-bg-secondary);
+        }
+
+        &.is-active {
+          font-weight: 700;
+          color: var(--semantic-color-primary);
+        }
+      }
+    }
+
+    &__controls {
+      display: flex;
+      align-items: center;
+      gap: var(--layout-gap-2);
+      margin-left: auto;
+    }
+
+    &__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: calc(2 * var(--base-measure));
+      background: none;
+      border: none;
+      // Touch target mínimo 44×44px (WCAG 2.5.5)
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+
+      @include max-screen(64em) {
+        display: flex;
+      }
+
+      span {
+        display: block;
+        width: calc(6 * var(--base-measure));
+        height: 2px;
+        background-color: var(--semantic-color-text-primary);
+        border-radius: 2px;
+        @include transition(transform, opacity);
+      }
+    }
+
+    &__mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: var(--semantic-color-bg-primary);
+      z-index: 99;
+      @include padding(calc(20 * var(--base-measure)) var(--layout-pad-4) var(--layout-pad-4));
+      flex-direction: column;
+      gap: var(--layout-gap-2);
+
+      &.is-open {
+        display: flex;
+      }
+
+      a {
+        display: block;
+        @include padding(var(--layout-pad-3) 0);
+        font-family: var(--semantic-font-family-heading);
+        font-size: calc(8 * var(--base-measure));
+        font-weight: 700;
+        color: var(--semantic-color-text-primary);
+        text-decoration: none;
+        border-bottom: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+        @include transition(color);
+
+        &:hover { color: var(--semantic-color-primary); }
+      }
+    }
+  }
+
+  .theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--base-measure));
+    background-color: var(--semantic-color-bg-secondary);
+    border: var(--semantic-border-width) solid var(--semantic-color-border-subtle);
+    border-radius: calc(3 * var(--base-measure));
+    @include padding(calc(var(--base-measure)) calc(1.5 * var(--base-measure)));
+
+    &__btn {
+      @include size(calc(7 * var(--base-measure)));
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      @include transition(border-color, transform);
+      position: relative;
+      overflow: hidden;
+      font-size: 0;
+
+      &:hover { transform: scale(1.1); }
+
+      &.is-active {
+        border-color: var(--semantic-color-primary);
+        transform: scale(1.05);
+      }
+
+      &--editorial {
+        background: linear-gradient(135deg, oklch(0.98 0.006 70.0) 0%, oklch(0.88 0.010 70.0) 100%);
+        &.is-active { border-color: oklch(0.22 0.045 262.0); }
+      }
+
+      &--event {
+        background: linear-gradient(135deg, oklch(0.50 0.180 148.0) 0%, oklch(0.68 0.165 70.0) 100%);
+        &.is-active { border-color: oklch(0.50 0.180 148.0); }
+      }
+
+      &--immersive {
+        background: linear-gradient(135deg, oklch(0.10 0.020 260.0) 0%, oklch(0.70 0.250 185.0) 100%);
+        &.is-active { border-color: oklch(0.70 0.250 185.0); }
+      }
+    }
+
+    &__label {
+      font-size: calc(2.5 * var(--base-measure));
+      color: var(--semantic-color-text-tertiary);
+      padding-right: calc(var(--base-measure));
+    }
+  }
+
+  // ── Animación continua del icono del logo ──────────────────────────────
+  @keyframes logo-float {
+    0%   { transform: translateY(0) rotate(0deg); }
+    25%  { transform: translateY(-4px) rotate(-3deg); }
+    50%  { transform: translateY(-6px) rotate(0deg); }
+    75%  { transform: translateY(-3px) rotate(3deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+}

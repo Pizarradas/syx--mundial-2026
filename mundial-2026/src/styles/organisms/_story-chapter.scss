@@ -1,0 +1,73 @@
+// ================================================
+// ORGANISM: STORY CHAPTER
+// @layer syx.organisms
+// ================================================
+// Módulo editorial de capítulo narrativo.
+// Grid 2 columnas: texto + visual. Variante --reverse.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .story-chapter {
+    @include padding(calc(16 * var(--base-measure)) 0);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--layout-gap-5);
+    align-items: center;
+
+    @include max-screen(50em) {
+      grid-template-columns: 1fr;
+      gap: var(--layout-gap-4);
+    }
+
+    &--reverse {
+      .story-chapter__visual { order: -1; }
+
+      @include max-screen(50em) {
+        .story-chapter__visual { order: 0; }
+      }
+    }
+
+    &__editorial {
+      display: flex;
+      flex-direction: column;
+      gap: var(--layout-gap-3);
+    }
+
+    &__chapter-num {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--semantic-color-secondary);
+    }
+
+    &__title {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(7 * var(--base-measure)), 4vw, calc(10 * var(--base-measure)));
+      font-weight: 700;
+      letter-spacing: var(--reset-h2-letter-spacing);
+      color: var(--semantic-color-text-primary);
+      line-height: 1.1;
+    }
+
+    &__body {
+      font-size: calc(4 * var(--base-measure));
+      line-height: 1.7;
+      color: var(--semantic-color-text-secondary);
+    }
+
+    &__visual {
+      border-radius: var(--theme-radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background-color: var(--semantic-color-bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(20 * var(--base-measure));
+    }
+  }
+}

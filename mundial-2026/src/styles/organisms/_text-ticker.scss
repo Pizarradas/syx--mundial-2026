@@ -1,0 +1,38 @@
+// ================================================
+// ORGANISM: TEXT TICKER
+// @layer syx.organisms
+// ================================================
+// Headline decorativo que se mueve horizontalmente
+// en loop infinito (GSAP gestiona el movimiento).
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .text-ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    @include padding(calc(4.5 * var(--base-measure)) 0);
+    background-color: var(--semantic-color-secondary);
+
+    &__track {
+      display: inline-flex;
+      gap: calc(8 * var(--base-measure));
+      will-change: transform;
+    }
+
+    &__item {
+      font-family: var(--semantic-font-family-heading);
+      font-size: calc(5.5 * var(--base-measure));
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: oklch(from var(--semantic-color-bg-inverse) l c h / 0.88);
+      flex-shrink: 0;
+    }
+
+    &__sep {
+      color: oklch(from var(--semantic-color-bg-inverse) l c h / 0.35);
+    }
+  }
+}

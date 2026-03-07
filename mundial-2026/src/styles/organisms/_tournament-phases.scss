@@ -1,0 +1,380 @@
+// ================================================
+// ORGANISM: TOURNAMENT PHASES
+// @layer syx.organisms
+// ================================================
+// Sección scroll-pinned con las 6 fases del torneo.
+// Motor idéntico a pinned-story — GSAP ScrollTrigger.
+// Layout editorial 2 columnas (info + stats grandes).
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .tournament-phases {
+    position: relative;
+    background-color: oklch(0.06 0.012 260);
+    overflow: hidden;
+
+    // ── Vídeo de fondo ────────────────────────────────────────────────────
+    &__video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.55;        // más visible — da presencia sin tapar el texto
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    // ── Overlay: gradiente oscuro sobre el vídeo ──────────────────────────
+    // Izquierda oscura (zona de texto) → derecha más transparente (zona de vídeo)
+    &::before {
+      content: '';
+      @include absolute(0, 0, 0, 0);
+      background:
+        linear-gradient(
+          to right,
+          oklch(0.06 0.012 260 / 0.88) 0%,
+          oklch(0.06 0.012 260 / 0.55) 50%,
+          oklch(0.06 0.012 260 / 0.25) 100%
+        ),
+        radial-gradient(
+          ellipse 70% 60% at 80% 50%,
+          oklch(0.18 0.040 148 / 0.12) 0%,
+          transparent 70%
+        );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    // ── Progress bar (izquierda) ──────────────────────────────────────
+    &__progress-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 0%;
+      background: linear-gradient(
+        to bottom,
+        var(--semantic-color-secondary),
+        oklch(0.68 0.165 70)
+      );
+      z-index: 10;
+      @include transition(height);
+    }
+
+    // ── Dots (derecha) ────────────────────────────────────────────────
+    &__dots {
+      position: absolute;
+      right: var(--layout-pad-5);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: calc(3.5 * var(--base-measure));
+      z-index: 10;
+    }
+
+    // ── Viewport anclado ──────────────────────────────────────────────
+    &__inner {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: var(--layout-max-width);
+      margin-inline: auto;
+      @include padding(calc(18 * var(--base-measure)) var(--layout-pad-5));
+      gap: var(--layout-gap-5);
+
+      @include breakpoint(mobile-only) {
+        // Mobile: 1 columna, sin pin GSAP (el JS detecta isMobile())
+        grid-template-columns: 1fr;
+        min-height: auto;
+        @include padding(calc(8 * var(--base-measure)) var(--layout-pad-3));
+      }
+    }
+
+    // ── Columna de pasos ──────────────────────────────────────────────
+    &__col {
+      position: relative;
+      min-height: calc(160 * var(--base-measure));
+      // Evita que el watermark desborde el contenedor de pasos
+      overflow: hidden;
+      border-radius: calc(3 * var(--base-measure));
+
+      @include breakpoint(mobile-only) {
+        // Mobile: altura auto, los steps se apilan en flujo normal
+        min-height: auto;
+        overflow: visible;
+      }
+    }
+
+    // ── Dots: ocultos en mobile ────────────────────────────────────────
+    &__dots {
+      @include breakpoint(mobile-only) {
+        display: none;
+      }
+    }
+
+    // ── Progress bar: oculta en mobile ────────────────────────────────
+    &__progress-bar {
+      @include breakpoint(mobile-only) {
+        display: none;
+      }
+    }
+  }
+
+  // ── Dot individual ──────────────────────────────────────────────────────
+  .tp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: oklch(1 0 0 / 0.22);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    @include transition(background-color, transform, height);
+
+    &.is-active {
+      background: var(--semantic-color-secondary);
+      height: 20px;
+      border-radius: 3px;
+    }
+  }
+
+  // ── Step / tarjeta de fase ──────────────────────────────────────────────
+  .tp-step {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(40px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap-3);
+    pointer-events: none;
+
+    // Fondo semi-opaco: cubre el step anterior durante la transición
+    // pero deja respirar el vídeo de fondo sutilmente.
+    background-color: oklch(0.06 0.012 260 / 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: calc(3 * var(--base-measure));
+    padding: calc(10 * var(--base-measure)) calc(8 * var(--base-measure));
+    border: 1px solid oklch(1 0 0 / 0.05);
+
+    // Capas de z-index manejadas por JS: la que entra siempre va encima
+    z-index: 1;
+
+    &--active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    // Mobile: todos los steps visibles en flujo normal (sin GSAP pin)
+    @include breakpoint(mobile-only) {
+      position: static;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      z-index: auto;
+      margin-bottom: calc(6 * var(--base-measure));
+      background-color: oklch(0.06 0.012 260 / 0.75);
+      border-radius: calc(3 * var(--base-measure));
+      padding: calc(7 * var(--base-measure)) calc(5 * var(--base-measure));
+      border: 1px solid oklch(1 0 0 / 0.08);
+
+      &:last-child { margin-bottom: 0; }
+    }
+
+    // ── Eyebrow (número + separador + etiqueta) ──────────────────────
+    &__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: calc(4 * var(--base-measure));
+    }
+
+    &__num {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(9 * var(--base-measure)), 4.5vw, calc(16 * var(--base-measure)));
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--semantic-color-secondary);
+    }
+
+    &__sep {
+      width: 1px;
+      height: 24px;
+      background: oklch(1 0 0 / 0.18);
+      flex-shrink: 0;
+    }
+
+    &__tag {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.6 * var(--base-measure));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.45);
+
+      &--gold {
+        color: var(--semantic-color-secondary);
+      }
+    }
+
+    // ── Regla decorativa sobre el nombre ────────────────────────────
+    &__name {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(14 * var(--base-measure)), 9.5vw, calc(38 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      color: oklch(1 0 0);
+      padding-top: var(--layout-gap-1);
+
+      &::before {
+        content: '';
+        display: block;
+        width: calc(8 * var(--base-measure));
+        height: 2px;
+        background: var(--semantic-color-secondary);
+        margin-bottom: var(--layout-gap-3);
+        opacity: 0.7;
+      }
+    }
+
+    &__dates {
+      display: block;
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(3 * var(--base-measure));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--semantic-color-secondary);
+      opacity: 0.8;
+    }
+
+    &__desc {
+      font-size: clamp(calc(4 * var(--base-measure)), 1.4vw, calc(5 * var(--base-measure)));
+      line-height: 1.7;
+      color: oklch(1 0 0 / 0.62);
+      max-width: 42ch;
+      border-left: 2px solid oklch(1 0 0 / 0.10);
+      padding-left: calc(4 * var(--base-measure));
+    }
+
+    // ── Stats grandes (derecha o debajo en mobile) ───────────────────
+    &__stats {
+      display: flex;
+      gap: var(--layout-gap-4);
+      flex-wrap: wrap;
+      padding-top: var(--layout-gap-3);
+      border-top: 1px solid oklch(1 0 0 / 0.08);
+    }
+
+    &__stat {
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--base-measure));
+    }
+
+    &__stat-val {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(12 * var(--base-measure)), 5vw, calc(22 * var(--base-measure)));
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: oklch(1 0 0);
+    }
+
+    &__stat-key {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.2 * var(--base-measure));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.35);
+    }
+
+    &__cta {
+      align-self: flex-start;
+      margin-top: var(--layout-gap-2);
+    }
+
+    // ── Botones: override para fondo oscuro ──────────────────────────
+    // Los tokens por defecto de btn--secondary son para fondo claro.
+    // Aquí los sobreescribimos para que sean visibles sobre el dark bg.
+    .tp-step__cta {
+      &.btn--secondary {
+        border-color: oklch(1 0 0 / 0.38);
+        color: oklch(1 0 0 / 0.80);
+
+        &:hover {
+          border-color: var(--semantic-color-secondary);
+          color: var(--semantic-color-secondary);
+          background-color: oklch(from var(--semantic-color-secondary) l c h / 0.08);
+        }
+      }
+
+      &.btn--primary,
+      &.btn--filled {
+        background-color: var(--semantic-color-secondary);
+        border-color: var(--semantic-color-secondary);
+        color: oklch(0.10 0.01 260);
+
+        &:hover {
+          background-color: oklch(from var(--semantic-color-secondary) l c h / 0.85);
+        }
+      }
+    }
+
+    // ── Variante final — dorada ──────────────────────────────────────
+    &--final {
+      .tp-step__name  { color: oklch(0.92 0.10 70); }
+      .tp-step__dates { color: oklch(0.88 0.14 70); opacity: 1; }
+      .tp-step__stat-val { color: oklch(0.88 0.14 70); }
+      .tp-step__num   { color: oklch(0.88 0.14 70); }
+
+      .tp-step__cta.btn--primary.btn--filled {
+        background: oklch(0.68 0.165 70);
+        border-color: oklch(0.68 0.165 70);
+        color: oklch(0.10 0.01 260);
+
+        &:hover {
+          background: oklch(0.75 0.17 70);
+          border-color: oklch(0.75 0.17 70);
+        }
+      }
+    }
+
+    // ── Watermark del número de fase ─────────────────────────────────
+    &[data-phase="0"]::after { content: '01'; }
+    &[data-phase="1"]::after { content: '02'; }
+    &[data-phase="2"]::after { content: '03'; }
+    &[data-phase="3"]::after { content: '04'; }
+    &[data-phase="4"]::after { content: '05'; }
+    &[data-phase="5"]::after { content: '06'; }
+
+    &::after {
+      position: absolute;
+      right: -0.04em;
+      top: -0.1em;
+      font-family: var(--semantic-font-family-heading);
+      font-weight: 900;
+      font-size: clamp(180px, 22vw, 320px);
+      line-height: 0.8;
+      color: oklch(1 0 0 / 0.045);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;        // sobre el fondo pero bajo el texto
+      letter-spacing: -0.06em;
+      overflow: hidden;
+    }
+  }
+}

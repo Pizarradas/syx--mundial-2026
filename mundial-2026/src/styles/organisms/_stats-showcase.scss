@@ -1,0 +1,114 @@
+// ================================================
+// ORGANISM: STATS SHOWCASE
+// @layer syx.organisms
+// ================================================
+// Números grandes en fondo oscuro.
+// Canvas Three.js para partículas doradas flotando.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .stats-showcase {
+    background-color: var(--semantic-color-bg-inverse);
+    @include padding(calc(28 * var(--base-measure)) 0);
+    overflow: hidden;
+    position: relative;
+
+    &__canvas {
+      @include absolute(0, 0, 0, 0);
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.65;
+      z-index: 0;
+
+      // Mobile: oculto (Three.js no se carga en mobile)
+      @include breakpoint(mobile-only) {
+        display: none;
+      }
+    }
+
+    &__container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--layout-max-width);
+      margin-inline: auto;
+      @include padding(0 var(--layout-pad-4));
+    }
+
+    &__overline {
+      display: block;
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--semantic-color-secondary);
+      margin-bottom: var(--layout-gap-4);
+      text-align: center;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid oklch(1 0 0 / 0.1);
+
+      @include max-screen(50em) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include breakpoint(mobile-only) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    &__item {
+      @include padding(calc(10 * var(--base-measure)) var(--layout-pad-4));
+      border-right: 1px solid oklch(1 0 0 / 0.1);
+      border-bottom: 1px solid oklch(1 0 0 / 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: var(--layout-gap-1);
+      overflow: hidden;
+
+      &:nth-child(4n) { border-right: none; }
+
+      @include max-screen(50em) {
+        &:nth-child(2n) { border-right: none; }
+      }
+
+      @include breakpoint(mobile-only) {
+        @include padding(calc(7 * var(--base-measure)) var(--layout-pad-3));
+        &:nth-child(2n) { border-right: none; }
+      }
+    }
+
+    &__number {
+      display: block;
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(14 * var(--base-measure)), 10vw, calc(32 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: oklch(1 0 0);
+      will-change: transform;
+    }
+
+    &__label {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: oklch(1 0 0 / 0.45);
+    }
+
+    &__sub {
+      font-size: calc(3 * var(--base-measure));
+      color: var(--semantic-color-secondary);
+      margin-top: calc(var(--base-measure));
+    }
+  }
+}

@@ -1,0 +1,106 @@
+// ================================================
+// UTILITIES: GSAP HELPERS
+// @layer syx.utilities
+// ================================================
+// Clases de estado para animaciones GSAP consolidadas
+// desde foundations/, components/_storytelling y patterns/.
+// Al vivir en syx.utilities (capa más alta), el !important
+// en .is-revealed no es necesario — la capa gana por
+// especificidad de @layer, no por declaración.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.utilities {
+
+  // ─── Reveal — estado inicial antes de entrar en viewport ───
+  // data-reveal, data-reveal-left, data-reveal-right
+  // GSAP usa fromTo, por lo que el estado inicial del CSS es FOUC-prevention.
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  [data-reveal-left] {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  [data-reveal-right] {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  // Estado final aplicado por GSAP cuando el elemento entra en viewport
+  .is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  // ─── Section Reveal — wrapper con transición CSS ────────────
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    @include transition(opacity, transform);
+    transition-duration: 600ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  // ─── Word wrap — spans inyectados por GSAP parallax.js ───────
+  // data-word-wrap y data-word-inner no son clases de autor HTML,
+  // se inyectan vía JS para la animación word-by-word.
+  [data-word-wrap] {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    line-height: inherit;
+  }
+
+  [data-word-inner] {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  // ─── Clip reveal — imagen con clip-path ──────────────────────
+  [data-clip-reveal] {
+    clip-path: inset(0 100% 0 0);
+    will-change: clip-path;
+
+    &.is-revealed {
+      clip-path: inset(0 0% 0 0);
+      @include transition(clip-path);
+      transition-duration: 900ms;
+      transition-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+  }
+
+  // ─── SplitText helpers ───────────────────────────────────────
+  // GSAP SplitText inyecta divs/spans en el DOM.
+  // Estas reglas aseguran que el layout del texto no se rompa.
+
+  .sf-line,
+  .sf-ps-line {
+    overflow: hidden;
+    display: block;
+    padding-bottom: 0.08em;
+  }
+
+  .sf-word {
+    display: inline-block;
+  }
+
+  .sf-line-wipe {
+    display: block;
+  }
+
+  // Chars del scramble del hero
+  .scramble-char {
+    color: var(--scroll-accent);
+    opacity: 0.7;
+  }
+}

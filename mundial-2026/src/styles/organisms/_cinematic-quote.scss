@@ -1,0 +1,93 @@
+// ================================================
+// ORGANISM: CINEMATIC QUOTE
+// @layer syx.organisms
+// ================================================
+// Pull quote editorial de gran formato sobre fondo
+// oscuro con acento dorado. Animado por GSAP LineWipe.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .cinematic-quote {
+    background-color: oklch(0.09 0.012 260.0);
+    @include padding(calc(28 * var(--base-measure)) var(--layout-pad-5));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      @include absolute(0, null, null, 50%);
+      transform: translateX(-50%);
+      width: calc(6 * var(--base-measure));
+      height: 2px;
+      background-color: var(--semantic-color-secondary);
+      opacity: 0.7;
+    }
+
+    &__mark {
+      position: absolute;
+      top: calc(6 * var(--base-measure));
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(20 * var(--base-measure)), 16vw, calc(48 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 0.85;
+      color: oklch(1 0 0 / 0.03);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    &__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 78ch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--layout-gap-4);
+    }
+
+    &__text {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(8 * var(--base-measure)), 5.5vw, calc(16 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      color: oklch(1 0 0);
+      font-style: italic;
+    }
+
+    &__accent {
+      color: var(--semantic-color-secondary);
+      font-style: normal;
+    }
+
+    &__attribution {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--base-measure));
+    }
+
+    &__author {
+      font-family: var(--semantic-font-family-primary-bold);
+      font-size: calc(2.5 * var(--base-measure));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--semantic-color-secondary);
+    }
+
+    &__role {
+      font-size: calc(3 * var(--base-measure));
+      color: oklch(1 0 0 / 0.4);
+    }
+  }
+}

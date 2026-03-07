@@ -1,0 +1,225 @@
+// ================================================
+// ORGANISM: PINNED STORY
+// @layer syx.organisms
+// ================================================
+// Sección anclada (pinned) mientras el texto avanza
+// por capítulos narrativos al hacer scroll.
+// GSAP ScrollTrigger gestiona la animación.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.organisms {
+
+  .pinned-story {
+    position: relative;
+
+    &__bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+
+      &-video {
+        position: absolute;
+        top: -20%;
+        left: 0;
+        width: 100%;
+        height: 140%;
+        object-fit: cover;
+        object-position: center 30%;
+        will-change: transform;
+        opacity: 0.75;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+      }
+    }
+
+    &__overlay {
+      @include absolute(0, 0, 0, 0);
+      background: linear-gradient(
+        to right,
+        oklch(0 0 0 / 0.82) 0%,
+        oklch(0 0 0 / 0.58) 45%,
+        oklch(0 0 0 / 0.18) 100%
+      );
+      z-index: 1;
+    }
+
+    &__inner {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      @include padding(calc(18 * var(--base-measure)) var(--layout-pad-5));
+      max-width: var(--layout-max-width);
+      margin-inline: auto;
+
+      @include breakpoint(mobile-only) {
+        // Mobile: sin pin GSAP, se presenta como sección normal con scroll
+        // El JS detecta isMobile() y no aplica initPinnedStory()
+        min-height: auto;
+        align-items: flex-start;
+        @include padding(calc(10 * var(--base-measure)) var(--layout-pad-3) calc(8 * var(--base-measure)));
+      }
+    }
+
+    &__text-col {
+      width: 100%;
+      max-width: calc(220 * var(--base-measure));
+      position: relative;
+      min-height: calc(160 * var(--base-measure));
+
+      @include breakpoint(mobile-only) {
+        min-height: calc(120 * var(--base-measure));
+      }
+    }
+
+    // ── Cada step de la historia ─────────────────────────────────────────
+    &__step {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(40px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--layout-gap-3);
+
+      &--active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      // Mobile: todos los steps visibles en flujo normal (sin posición absoluta)
+      @include breakpoint(mobile-only) {
+        position: static;
+        opacity: 1;
+        transform: none;
+        padding-block: calc(8 * var(--base-measure));
+        border-bottom: 1px solid oklch(1 0 0 / 0.08);
+
+        &:last-child { border-bottom: none; }
+      }
+
+      // Número de capítulo gigante — watermark decorativo de fondo
+      &::before {
+        content: '';
+        position: absolute;
+        left: -0.06em;
+        top: -0.18em;
+        font-family: var(--semantic-font-family-heading);
+        font-weight: 900;
+        font-size: clamp(180px, 28vw, 380px);
+        line-height: 1;
+        color: oklch(1 0 0 / 0.042);
+        pointer-events: none;
+        user-select: none;
+        z-index: -1;
+        letter-spacing: -0.06em;
+      }
+
+      &[data-step="0"]::before { content: '01'; }
+      &[data-step="1"]::before { content: '02'; }
+      &[data-step="2"]::before { content: '03'; }
+    }
+
+    // ── Eyebrow editorial: número + separador + label ────────────────────
+    &__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: calc(4 * var(--base-measure));
+
+      &-num {
+        font-family: var(--semantic-font-family-heading);
+        font-size: clamp(calc(9 * var(--base-measure)), 4.5vw, calc(16 * var(--base-measure)));
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--semantic-color-secondary);
+      }
+
+      &-label {
+        font-family: var(--semantic-font-family-primary-bold);
+        font-size: calc(2.8 * var(--base-measure));
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: oklch(1 0 0 / 0.50);
+        padding-left: calc(4 * var(--base-measure));
+        border-left: 1px solid oklch(1 0 0 / 0.20);
+      }
+    }
+
+    // ── Separador entre eyebrow y heading ────────────────────────────────
+    &__heading {
+      font-family: var(--semantic-font-family-heading);
+      font-size: clamp(calc(14 * var(--base-measure)), 9.5vw, calc(36 * var(--base-measure)));
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: oklch(1 0 0);
+      padding-top: var(--layout-gap-2);
+
+      // Regla decorativa sobre el título
+      &::before {
+        content: '';
+        display: block;
+        width: calc(8 * var(--base-measure));
+        height: 2px;
+        background: var(--semantic-color-secondary);
+        margin-bottom: var(--layout-gap-3);
+        opacity: 0.7;
+      }
+    }
+
+    &__body {
+      font-size: clamp(calc(4.5 * var(--base-measure)), 1.5vw, calc(5.5 * var(--base-measure)));
+      line-height: 1.7;
+      color: oklch(1 0 0 / 0.68);
+      max-width: 44ch;
+      border-left: 2px solid oklch(1 0 0 / 0.12);
+      padding-left: calc(4 * var(--base-measure));
+    }
+
+    // ── Indicadores laterales ────────────────────────────────────────────
+    &__dots {
+      position: absolute;
+      right: var(--layout-pad-5);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: calc(3 * var(--base-measure));
+      z-index: 3;
+
+      @include breakpoint(mobile-only) {
+        display: none; // en mobile no hay pin, los dots no tienen sentido
+      }
+    }
+
+    &__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: oklch(1 0 0 / 0.3);
+      @include transition(background-color, transform);
+      cursor: pointer;
+
+      &.is-active {
+        background-color: var(--semantic-color-secondary);
+        transform: scale(1.6);
+      }
+    }
+
+    &__progress-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 0%;
+      background-color: var(--semantic-color-secondary);
+      z-index: 3;
+    }
+  }
+}

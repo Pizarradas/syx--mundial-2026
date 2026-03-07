@@ -1,0 +1,33 @@
+// ================================================
+// MOLECULE: EDITORIAL BREADCRUMB
+// @layer syx.molecules
+// ================================================
+// Miga de pan editorial con separadores.
+// ================================================
+
+@use 'abstracts/index' as *;
+
+@layer syx.molecules {
+
+  .editorial-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--base-measure));
+    font-size: calc(3 * var(--base-measure));
+    color: var(--semantic-color-text-tertiary);
+    margin-bottom: var(--layout-gap-3);
+
+    a {
+      color: var(--semantic-color-link-default);
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+
+    &__sep {
+      color: var(--semantic-color-text-tertiary);
+      font-size: calc(2 * var(--base-measure));
+    }
+  }
+}
