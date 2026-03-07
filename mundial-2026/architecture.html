@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-syx-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Built with SYX � WC 2026 Story Explorer</title>
+  <meta name="description" content="How this project is built using SYX Design System architecture: 7-layer tokens, @layer, Atomic Design and multi-theming." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="site-nav__inner">
+        <a href="index.html" class="site-nav__logo"><span class="site-nav__logo-mark">
+            <span class="logo-icon" role="img" aria-label="World Cup trophy"></span>
+          </span><span class="site-nav__logo-text"><span class="site-nav__logo-title">WC 2026</span><span class="site-nav__logo-sub">Story Explorer</span></span></a>
+        <ul class="site-nav__links" role="list">
+          <li class="site-nav__link"><a href="index.html">Home</a></li>
+          <li class="site-nav__link"><a href="tournament.html">Tournament</a></li>
+          <li class="site-nav__link"><a href="team.html">Teams</a></li>
+          <li class="site-nav__link"><a href="compare.html">Compare</a></li>
+          <li class="site-nav__link"><a href="calendar.html">Calendar</a></li>
+          <li class="site-nav__link"><a href="venues.html">Venues</a></li>
+          
+        </ul>
+        <button class="site-nav__hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+      <div class="site-nav__mobile" id="mobile-menu">
+        <a href="index.html">Home</a><a href="tournament.html">Tournament</a><a href="team.html">Teams</a>
+        <a href="compare.html">Compare</a><a href="calendar.html">Calendar</a><a href="venues.html">Venues</a>
+      </div>
+    </nav>
+
+    <main class="page-main" id="main-content">
+
+      <!-- HERO -->
+      <section class="section" style="background-color: var(--semantic-color-bg-inverse); color: var(--semantic-color-text-inverse); padding-bottom: calc(12 * var(--base-measure));">
+        <div class="container">
+          <nav class="editorial-breadcrumb" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.5);"><a href="index.html" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.7);">Home</a><span class="editorial-breadcrumb__sep">&rsaquo;</span><span aria-current="page">Built with SYX</span></nav>
+
+          <div style="max-width: calc(200 * var(--base-measure)); display: flex; flex-direction: column; gap: var(--layout-gap-3); margin-top: var(--layout-gap-4);">
+            <span class="section-header__overline" style="color: var(--semantic-color-secondary);">Architecture</span>
+            <h1 style="font-family: var(--semantic-font-family-heading); font-size: clamp(calc(10*var(--base-measure)), 6vw, calc(18*var(--base-measure))); font-weight: 700; color: var(--semantic-color-text-inverse); line-height: 1; letter-spacing: -0.03em;">Built with SYX</h1>
+            <p style="font-size: calc(4.5*var(--base-measure)); line-height: 1.6; color: oklch(from var(--semantic-color-text-inverse) l c h / 0.75); max-width: calc(160*var(--base-measure));">
+              This entire experience � every color, every spacing value, every typographic decision �
+              runs on the SYX Design System token architecture. Three themes. Zero component rewrites.
+              Native CSS <code style="font-family: var(--semantic-font-family-mono); font-size: 0.9em; color: var(--semantic-color-secondary);">@layer</code> throughout.
+            </p>
+            <div style="display: flex; gap: var(--layout-gap-2); flex-wrap: wrap;">
+              <a href="https://pizarradas.github.io/syx/home" target="_blank" rel="noopener" class="btn btn--primary btn--filled">Explore SYX Docs ?</a>
+              <a href="index.html" class="btn btn--secondary" style="border-color: oklch(from var(--semantic-color-text-inverse) l c h / 0.4); color: var(--semantic-color-text-inverse);">Back to Explorer</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Live Theme Switcher Demo -->
+      <section class="section section--sm" style="background-color: var(--semantic-color-bg-secondary); border-bottom: 1px solid var(--semantic-color-border-subtle);">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div class="section-header__content">
+              <span class="section-header__overline">Multi-theming</span>
+              <h2 class="section-header__title">Switch Themes Live</h2>
+              <p class="section-header__lead">
+                Three completely different identities. One component codebase.
+                Change the theme � watch how zero component CSS changes.
+              </p>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid--3" data-reveal-stagger style="margin-bottom: var(--layout-gap-4);">
+            <div class="match-card" style="cursor: pointer;" onclick="document.querySelector('[data-theme=editorial]').click()">
+              <div style="height: calc(4*var(--base-measure)); background: linear-gradient(90deg, oklch(0.98 0.006 70.0), oklch(0.88 0.010 70.0)); border-radius: var(--theme-radius) var(--theme-radius) 0 0; margin: calc(-1*var(--mun-match-card-padding)) calc(-1*var(--mun-match-card-padding)) var(--layout-gap-2);"></div>
+              <h3 style="font-family: var(--semantic-font-family-heading); font-size: calc(5*var(--base-measure)); font-weight: 700;">Editorial</h3>
+              <p style="font-size: calc(3*var(--base-measure)); color: var(--semantic-color-text-secondary); line-height: 1.6;">Limpio, tipogr�fico, period�stico. Ink &amp; paper. Baseline arquitect�nico.</p>
+              <div style="display: flex; gap: var(--layout-gap-1); flex-wrap: wrap; margin-top: var(--layout-gap-2);">
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.22 0.045 262.0);"></span>
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.68 0.165 70.0);"></span>
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.55 0.220 28.0);"></span>
+              </div>
+            </div>
+
+            <div class="match-card" style="cursor: pointer;" onclick="document.querySelector('[data-theme=event]').click()">
+              <div style="height: calc(4*var(--base-measure)); background: linear-gradient(90deg, oklch(0.50 0.180 148.0), oklch(0.68 0.165 70.0)); border-radius: var(--theme-radius) var(--theme-radius) 0 0; margin: calc(-1*var(--mun-match-card-padding)) calc(-1*var(--mun-match-card-padding)) var(--layout-gap-2);"></div>
+              <h3 style="font-family: var(--semantic-font-family-heading); font-size: calc(5*var(--base-measure)); font-weight: 700;">Event</h3>
+              <p style="font-size: calc(3*var(--base-measure)); color: var(--semantic-color-text-secondary); line-height: 1.6;">Energ�tico, deportivo. Verde campo FIFA + dorado trofeo. Alta energ�a.</p>
+              <div style="display: flex; gap: var(--layout-gap-1); flex-wrap: wrap; margin-top: var(--layout-gap-2);">
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.50 0.180 148.0);"></span>
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.68 0.165 70.0);"></span>
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.25 0.060 250.0);"></span>
+              </div>
+            </div>
+
+            <div class="match-card" style="cursor: pointer;" onclick="document.querySelector('[data-theme=immersive]').click()">
+              <div style="height: calc(4*var(--base-measure)); background: linear-gradient(90deg, oklch(0.10 0.020 260.0), oklch(0.70 0.250 185.0)); border-radius: var(--theme-radius) var(--theme-radius) 0 0; margin: calc(-1*var(--mun-match-card-padding)) calc(-1*var(--mun-match-card-padding)) var(--layout-gap-2);"></div>
+              <h3 style="font-family: var(--semantic-font-family-heading); font-size: calc(5*var(--base-measure)); font-weight: 700;">Immersive</h3>
+              <p style="font-size: calc(3*var(--base-measure)); color: var(--semantic-color-text-secondary); line-height: 1.6;">Oscuro, cinematogr�fico. Noche de estadio bajo los focos. Cyan neon.</p>
+              <div style="display: flex; gap: var(--layout-gap-1); flex-wrap: wrap; margin-top: var(--layout-gap-2);">
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.10 0.020 260.0);"></span>
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.70 0.250 185.0);"></span>
+                <span style="display:inline-block;width:calc(6*var(--base-measure));height:calc(6*var(--base-measure));border-radius:50%;background:oklch(0.72 0.170 72.0);"></span>
+              </div>
+            </div>
+          </div>
+
+          <p data-reveal style="font-size: calc(3*var(--base-measure)); color: var(--semantic-color-text-tertiary); text-align: center;">
+            Click any card above or use the theme selector in the nav to switch themes instantly.
+            The component markup never changes � only token values are redefined.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION: Token Architecture -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div class="section-header__content">
+              <span class="section-header__overline">Token System</span>
+              <h2 class="section-header__title">7-Layer Token Architecture</h2>
+              <p class="section-header__lead">A strict cascade � from raw values to component contracts. Components only consume the layer above them.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid--4" data-reveal-stagger>
+            <div class="token-layer-card" style="--layer-color: oklch(0.65 0.180 300);">
+              <span class="token-layer-card__layer">Layer 1</span>
+              <span class="token-layer-card__name">Primitives</span>
+              <span class="token-layer-card__desc">Raw values � colors, spacing, scale. No semantic meaning. Source of truth.</span>
+              <div class="token-layer-card__examples">
+                <code class="token-layer-card__token">--primitive-color-blue-500</code>
+                <code class="token-layer-card__token">--primitive-space-base</code>
+                <code class="token-layer-card__token">--mun-primitive-green-500</code>
+              </div>
+            </div>
+
+            <div class="token-layer-card" style="--layer-color: oklch(0.58 0.170 225);">
+              <span class="token-layer-card__layer">Layer 2</span>
+              <span class="token-layer-card__name">Theme / Arch</span>
+              <span class="token-layer-card__desc">Structural decisions shared across components. Radius, focus ring, transition speed.</span>
+              <div class="token-layer-card__examples">
+                <code class="token-layer-card__token">--theme-radius</code>
+                <code class="token-layer-card__token">--theme-focus-ring-width</code>
+                <code class="token-layer-card__token">--theme-transition-speed</code>
+              </div>
+            </div>
+
+            <div class="token-layer-card" style="--layer-color: oklch(0.55 0.180 148);">
+              <span class="token-layer-card__layer">Layer 3</span>
+              <span class="token-layer-card__name">Semantic Tones</span>
+              <span class="token-layer-card__desc">Contextual meaning � primary actions, success states. Redefined per-theme.</span>
+              <div class="token-layer-card__examples">
+                <code class="token-layer-card__token">--semantic-color-primary</code>
+                <code class="token-layer-card__token">--semantic-tone-success-bg</code>
+                <code class="token-layer-card__token">--semantic-color-bg-primary</code>
+              </div>
+            </div>
+
+            <div class="token-layer-card" style="--layer-color: oklch(0.68 0.165 70);">
+              <span class="token-layer-card__layer">Layer 4</span>
+              <span class="token-layer-card__name">Component Aliases</span>
+              <span class="token-layer-card__desc">Per-component stable contracts. Components only read these � never raw primitives.</span>
+              <div class="token-layer-card__examples">
+                <code class="token-layer-card__token">--mun-match-card-bg</code>
+                <code class="token-layer-card__token">--mun-pill-groups-bg</code>
+                <code class="token-layer-card__token">--mun-hero-overlay-start</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: @layer stack -->
+      <section class="section section--sm" style="background-color: var(--semantic-color-bg-secondary);">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div class="section-header__content">
+              <span class="section-header__overline">CSS @layer</span>
+              <h2 class="section-header__title">The Cascade Under Control</h2>
+              <p class="section-header__lead">All specificity in SYX is managed via native CSS @layer. No !important. No hacks.</p>
+            </div>
+          </div>
+
+          <div data-reveal style="background-color: var(--semantic-color-bg-primary); border: 1px solid var(--semantic-color-border-subtle); border-radius: var(--theme-radius); padding: var(--layout-pad-4); font-family: var(--semantic-font-family-mono); font-size: calc(3*var(--base-measure)); line-height: 2;">
+            <div style="color: var(--semantic-color-text-tertiary); margin-bottom: var(--layout-gap-2);">/* SYX + Mundial 2026 � @layer stack */</div>
+            <div style="display: flex; flex-direction: column; gap: calc(var(--base-measure));">
+              <div style="display: flex; align-items: center; gap: var(--layout-gap-2);">
+                <span style="background:var(--mun-pill-final-bg);color:var(--mun-pill-final-text);padding:2px 8px;border-radius:4px;font-size:calc(2.5*var(--base-measure));">highest priority</span>
+                <span style="color:var(--semantic-color-secondary);">syx.utilities</span>
+                <span style="color:var(--semantic-color-text-tertiary);font-size:calc(2.5*var(--base-measure));">� Display, spacing helpers</span>
+              </div>
+              <div style="color:var(--semantic-color-text-primary);">syx.organisms <span style="color:var(--semantic-color-text-tertiary);font-size:calc(2.5*var(--base-measure));">� Complex layouts</span></div>
+              <div style="color:var(--semantic-color-text-primary);">syx.molecules <span style="color:var(--semantic-color-text-tertiary);font-size:calc(2.5*var(--base-measure));">� Atom combinations</span></div>
+              <div style="color:var(--semantic-color-text-primary);">syx.atoms <span style="color:var(--semantic-color-text-tertiary);font-size:calc(2.5*var(--base-measure));">� Minimal UI: buttons, pills, inputs</span></div>
+              <div style="color:var(--semantic-color-text-primary);">syx.tokens <span style="color:var(--semantic-color-text-tertiary);font-size:calc(2.5*var(--base-measure));">� CSS Variables: Primitive ? Semantic ? Component</span></div>
+              <div style="color:var(--semantic-color-text-primary);">syx.base <span style="color:var(--semantic-color-text-tertiary);font-size:calc(2.5*var(--base-measure));">� Typography, base HTML elements</span></div>
+              <div style="display: flex; align-items: center; gap: var(--layout-gap-2);">
+                <span style="background:var(--mun-pill-groups-bg);color:var(--mun-pill-groups-text);padding:2px 8px;border-radius:4px;font-size:calc(2.5*var(--base-measure));">lowest priority</span>
+                <span style="color:var(--semantic-color-text-primary);">syx.reset</span>
+                <span style="color:var(--semantic-color-text-tertiary);font-size:calc(2.5*var(--base-measure));">� Global CSS reset</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Component Inventory -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div class="section-header__content">
+              <span class="section-header__overline">Atomic Design</span>
+              <h2 class="section-header__title">Component Inventory</h2>
+              <p class="section-header__lead">SYX atoms + molecules + organisms, extended with proyecto-specific components.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid--3" data-reveal-stagger>
+            <!-- Atoms -->
+            <div class="token-layer-card" style="--layer-color: oklch(0.58 0.170 225);">
+              <span class="token-layer-card__layer">Atoms (SYX)</span>
+              <span class="token-layer-card__name">Minimal UI</span>
+              <span class="token-layer-card__desc">btn, pill, label, icon, link, title, table, form, check, radio, switch, breadcrumb, pagination</span>
+            </div>
+            <!-- Molecules -->
+            <div class="token-layer-card" style="--layer-color: oklch(0.55 0.180 148);">
+              <span class="token-layer-card__layer">Molecules (SYX)</span>
+              <span class="token-layer-card__name">Atom Combinations</span>
+              <span class="token-layer-card__desc">btn-group, form-field, form-field-set, label-group, code-snippet, feature-card</span>
+            </div>
+            <!-- Project components -->
+            <div class="token-layer-card" style="--layer-color: oklch(0.68 0.165 70);">
+              <span class="token-layer-card__layer">Mundial 2026</span>
+              <span class="token-layer-card__name">Project-specific</span>
+              <span class="token-layer-card__desc">match-card, team-header, stage-pill, data-strip, compare-stat, stage-timeline, editorial-hero, featured-match-banner</span>
+            </div>
+          </div>
+
+          <!-- Live component demo -->
+          <div class="section-header" data-reveal style="margin-top: var(--layout-gap-5);">
+            <div class="section-header__content">
+              <span class="section-header__overline">Live Preview</span>
+              <h3 class="section-header__title">Components in Context</h3>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid--auto" data-reveal-stagger>
+            <!-- Stage pills -->
+            <div class="match-card" style="display: flex; flex-direction: column; gap: var(--layout-gap-2); align-items: flex-start;">
+              <span style="font-family: var(--semantic-font-family-primary-bold); font-size: calc(2.5*var(--base-measure)); letter-spacing: 0.1em; text-transform: uppercase; color: var(--semantic-color-text-tertiary);">Stage Pills</span>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--layout-gap-1);">
+                <span class="stage-pill stage-pill--groups">Groups</span>
+                <span class="stage-pill stage-pill--r32">R32</span>
+                <span class="stage-pill stage-pill--r16">R16</span>
+                <span class="stage-pill stage-pill--qf">QF</span>
+                <span class="stage-pill stage-pill--sf">SF</span>
+                <span class="stage-pill stage-pill--final">Final</span>
+              </div>
+            </div>
+
+            <!-- Status chips -->
+            <div class="match-card" style="display: flex; flex-direction: column; gap: var(--layout-gap-2); align-items: flex-start;">
+              <span style="font-family: var(--semantic-font-family-primary-bold); font-size: calc(2.5*var(--base-measure)); letter-spacing: 0.1em; text-transform: uppercase; color: var(--semantic-color-text-tertiary);">Match Status</span>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--layout-gap-1);">
+                <span class="match-card__status match-card__status--live">Live</span>
+                <span class="match-card__status match-card__status--finished">Full Time</span>
+                <span class="match-card__status match-card__status--scheduled">Upcoming</span>
+              </div>
+            </div>
+
+            <!-- Data strip -->
+            <div class="match-card" style="display: flex; flex-direction: column; gap: var(--layout-gap-2);">
+              <span style="font-family: var(--semantic-font-family-primary-bold); font-size: calc(2.5*var(--base-measure)); letter-spacing: 0.1em; text-transform: uppercase; color: var(--semantic-color-text-tertiary);">Data Strip</span>
+              <div class="data-strip data-strip--compact">
+                <div class="data-strip__item"><span class="data-strip__value data-strip__value--win">6</span><span class="data-strip__label">Pts</span></div>
+                <div class="data-strip__item"><span class="data-strip__value">2</span><span class="data-strip__label">Won</span></div>
+                <div class="data-strip__item"><span class="data-strip__value data-strip__value--draw">0</span><span class="data-strip__label">Draw</span></div>
+                <div class="data-strip__item"><span class="data-strip__value data-strip__value--loss">0</span><span class="data-strip__label">Lost</span></div>
+                <div class="data-strip__item"><span class="data-strip__value">+4</span><span class="data-strip__label">GD</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Tech stack -->
+      <section class="section section--sm" style="background-color: var(--semantic-color-bg-inverse); color: var(--semantic-color-text-inverse);">
+        <div class="container">
+          <div class="section-header" data-reveal style="margin-bottom: var(--layout-gap-4);">
+            <div class="section-header__content">
+              <span class="section-header__overline" style="color: var(--semantic-color-secondary);">Tech Stack</span>
+              <h2 class="section-header__title" style="color: var(--semantic-color-text-inverse);">What Powers This</h2>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid--4" data-reveal-stagger>
+            <div class="token-layer-card" style="--layer-color: oklch(0.65 0.180 300); background-color: oklch(0.15 0.025 260.0); border-color: oklch(0.25 0.035 255.0);">
+              <span class="token-layer-card__layer" style="color: oklch(0.65 0.180 300);">Design System</span>
+              <span class="token-layer-card__name" style="color: var(--semantic-color-text-inverse);">SYX v4</span>
+              <span class="token-layer-card__desc" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.65);">7-layer tokens, @layer, Atomic Design, Dart Sass, multi-theming.</span>
+            </div>
+            <div class="token-layer-card" style="--layer-color: oklch(0.70 0.250 185.0); background-color: oklch(0.15 0.025 260.0); border-color: oklch(0.25 0.035 255.0);">
+              <span class="token-layer-card__layer" style="color: oklch(0.70 0.250 185.0);">Bundler</span>
+              <span class="token-layer-card__name" style="color: var(--semantic-color-text-inverse);">Vite 5</span>
+              <span class="token-layer-card__desc" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.65);">Multi-page app, SCSS via loadPaths, HMR, ES modules.</span>
+            </div>
+            <div class="token-layer-card" style="--layer-color: oklch(0.72 0.170 72.0); background-color: oklch(0.15 0.025 260.0); border-color: oklch(0.25 0.035 255.0);">
+              <span class="token-layer-card__layer" style="color: oklch(0.72 0.170 72.0);">Animation</span>
+              <span class="token-layer-card__name" style="color: var(--semantic-color-text-inverse);">GSAP 3</span>
+              <span class="token-layer-card__desc" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.65);">Reveals, scroll storytelling, stage timeline, compare bars.</span>
+            </div>
+            <div class="token-layer-card" style="--layer-color: oklch(0.65 0.230 25.0); background-color: oklch(0.15 0.025 260.0); border-color: oklch(0.25 0.035 255.0);">
+              <span class="token-layer-card__layer" style="color: oklch(0.65 0.230 25.0);">3D Accent</span>
+              <span class="token-layer-card__name" style="color: var(--semantic-color-text-inverse);">Three.js</span>
+              <span class="token-layer-card__desc" style="color: oklch(from var(--semantic-color-text-inverse) l c h / 0.65);">Hero scene only � icosahedron sphere, particles, mouse parallax.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand"><div class="site-footer__logo"><span class="site-footer__logo-mark">
+              <span class="logo-icon" aria-hidden="true"></span>
+            </span><span class="site-footer__logo-name">WC 2026 Explorer</span></div><p class="site-footer__tagline">Interactive editorial portfolio built with SYX Design System.</p></div>
+        <div><p class="site-footer__col-title">Explore</p><ul class="site-footer__links"><li><a href="tournament.html">Tournament</a></li><li><a href="team.html">Teams</a></li><li><a href="compare.html">Compare</a></li><li><a href="calendar.html">Calendar</a></li></ul></div>
+        <div><p class="site-footer__col-title">SYX</p><ul class="site-footer__links"><li><a href="https://pizarradas.github.io/syx/home" target="_blank" rel="noopener">SYX Design System</a></li><li><a href="https://pizarradas.github.io/syx/docs" target="_blank" rel="noopener">Documentation</a></li></ul></div>
+      </div>
+      <div class="site-footer__bottom"><p class="site-footer__copy">� 2026 Jos� Luis Pizarro Feo. Data from football-data.org. Portfolio purposes only.</p><a href="https://pizarradas.github.io/syx/home" target="_blank" rel="noopener" class="site-footer__syx-badge">Built with <strong>SYX v4</strong></a></div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app/architecture.js"></script>
+</body>
+</html>
