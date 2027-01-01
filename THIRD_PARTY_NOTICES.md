@@ -5,6 +5,7 @@ El código propio de este repositorio es MIT (ver [`LICENSE`](LICENSE)). El mate
 - **GSAP 3.14.2** (`docs/assets/vendor-gsap-*.js`): © GreenSock / Webflow. [Licencia estándar de GSAP](https://gsap.com/standard-license), gratuita pero no libre. No está cubierta por la MIT de este repositorio, y quien lo reutilice debe cumplirla.
 - **three.js r170** (`docs/assets/vendor-three-*.js`): MIT, texto al final.
 - **Leaflet** (`docs/assets/vendor-leaflet-*`): BSD 2-Clause, texto al final.
+- **Natural Earth** (`mundial-2026/src/data/basemap/americas.json`, `docs/assets/americas-*.js`): dominio público. Geometría simplificada del mapa de sedes.
 - **flag-icons** (`docs/flags/` y `mundial-2026/src/flags/`): MIT, texto al final.
 - **Fotos y vídeos de Pexels** (`photos/` y `videos/`, en sus copias de `docs/` y `mundial-2026/`): [licencia de Pexels](https://www.pexels.com/license/). No están cubiertos por la MIT.
 

@@ -153,6 +153,26 @@ function buildPanel(venue) {
 }
 
 // ─── Mapa ─────────────────────────────────────────────────────────────────
+// Geometría de Natural Earth (dominio público) servida con la propia web.
+// Los colores están en _venues-map.scss (.basemap-*).
+async function addBasemap(map) {
+  // Panel propio, por debajo de los marcadores
+  map.createPane('basemap').style.zIndex = 250
+
+  const { default: geo } = await import('@data/basemap/americas.json')
+  const renderer = L.svg({ pane: 'basemap', padding: 0.5 })
+
+  ;['neighbours', 'hosts', 'lakes'].forEach(name => {
+    L.geoJSON(geo[name], {
+      pane:        'basemap',
+      renderer,
+      interactive: false,
+      style:       { className: `basemap-${name}`, weight: 1 },
+      attribution: '<a href="https://www.naturalearthdata.com">Natural Earth</a>',
+    }).addTo(map)
+  })
+}
+
 function initMap() {
   const mapEl = document.getElementById('venues-map')
   if (!mapEl) return
@@ -166,16 +186,16 @@ function initMap() {
   const map = L.map(mapEl, {
     center:             [37, -95],
     zoom:               4,
+    minZoom:            window.innerWidth < 800 ? 3 : 4,
+    maxZoom:            7,      // detalle máximo de la geometría local
+    maxBounds:          [[-58, -180], [84, -10]],
     zoomControl:        true,
     attributionControl: true,
   })
 
-  // Tile oscuro CartoDB
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://openstreetmap.org">OSM</a> &copy; <a href="https://carto.com">CARTO</a>',
-    subdomains:  'abcd',
-    maxZoom:     19,
-  }).addTo(map)
+  // Mapa base propio (sin teselas ni API key). Va en segundo plano:
+  // si fallara, los marcadores siguen funcionando.
+  addBasemap(map).catch(e => console.warn('[venues] basemap error:', e))
 
   // ── Marcadores ──────────────────────────────────────────────────────
   const byCountry = { usa: [], canada: [], mexico: [] }
