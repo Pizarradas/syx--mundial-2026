@@ -165,7 +165,14 @@
   .venues-map {
     width: 100%;
     display: block;
-    background: #1a1a2e; // fallback mientras carga el tile
+    --venues-map-water: #0b0d12;
+    background: var(--venues-map-water) !important; // leaflet.css no usa @layer y ganaría
+    isolation: isolate; // los z-index de Leaflet no deben tapar .venue-panel
+
+    // Mapa base propio (ver addBasemap() en venues.js)
+    .basemap-neighbours { fill: #181b21; stroke: #2a2e37; fill-opacity: 1; }
+    .basemap-hosts      { fill: #262a33; stroke: #454b59; fill-opacity: 1; }
+    .basemap-lakes      { fill: var(--venues-map-water); stroke: none; fill-opacity: 1; }
 
     // Estilos de los popups (Leaflet override)
     .leaflet-popup-content-wrapper {
